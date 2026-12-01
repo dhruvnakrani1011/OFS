@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Entry</title>
+<style>
+  body{margin:0;background:#f1f5f9;font-family:system-ui,"Noto Sans Gujarati",sans-serif}
+  .msg{max-width:520px;margin:60px auto;background:#fff;border-radius:16px;padding:24px;line-height:1.6;box-shadow:0 4px 14px rgba(0,0,0,.06);text-align:center}
+  code{background:#f1f5f9;padding:2px 6px;border-radius:6px;word-break:break-all}
+  a.btn{display:inline-block;margin-top:14px;background:#2563eb;color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="msg" id="box">⏳ Payment Entry ખૂલે છે…</div>
+<script>
+/* ===================================================================
+   👇 Apps Script Deploy પછી મળેલી /exec link અહીં મૂકો (ફક્ત આ એક જ લાઈન)
+   =================================================================== */
+const APP_URL = 'https://script.google.com/macros/s/AKfycbzCWP-gH5BtfEsk7fGcs2RnZyZKCfoi3VgZ1RYr2DDdwPSj8d6pKyz2a2XkKTchLH31/exec';
+/* =================================================================== */
+
+// /u/0/, /u/1/ જેવો ભાગ કાઢી નાખો (એનાથી 401 error આવે છે)
+const url = APP_URL.trim().replace(/\/u\/\d+\//, '/');
+
+if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(url)) {
+  document.getElementById('box').innerHTML = '<h2>⚠️ Link બાકી છે</h2>' +
+    '<code>index.html</code> માં <code>APP_URL</code> માં Apps Script ની <b>/exec</b> link મૂકો.<br><br>' +
+    'આવી દેખાય: <code>https://script.google.com/macros/s/AKfy.../exec</code>';
+} else {
+  document.getElementById('box').innerHTML = '⏳ Payment Entry ખૂલે છે…<br><a class="btn" href="' + url + '">ન ખૂલે તો અહીં ક્લિક કરો</a>';
+  location.replace(url);
+}
+</script>
+</body>
+</html>
