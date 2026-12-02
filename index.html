@@ -146,12 +146,54 @@ input{font-family:inherit}
 .step1 label.off{color:#64748b;font-weight:600}
 .tiny{font-size:11px;color:var(--muted);padding-left:28px}
 .step2{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.apv{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;cursor:pointer;border:1.5px solid #bbf7d0;background:#f0fdf4;color:var(--green-d);border-radius:10px;padding:7px 12px}
+.apv.on{background:#dcfce7;border-color:#86efac}
+.cbG{accent-color:var(--green)}
 .step2 .by{font-size:12px;color:var(--muted);padding-left:2px}
 .guide{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:12px 18px;margin-top:14px;font-size:13px;color:#475569;box-shadow:var(--sh)}
 .guide b{color:var(--text)}
 .guide i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 
-/* ---------- OWNER list ---------- */
+/* ---------- OWNER team ---------- */
+.team{display:none;margin-bottom:18px}
+.role-owner .team{display:block}
+.role-owner #stats{display:none}
+.tt{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;margin:0 2px 16px}
+.tt-k{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ind)}
+.tt-v{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(90deg,#312e81,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tt-s{cursor:pointer}
+.tt-s small{display:block;font-size:13px;color:#64748b;white-space:nowrap}
+.tt-s b{font-size:24px}
+.tt .seg{margin-left:auto;background:#fff;box-shadow:var(--sh);padding:4px;border-radius:13px}
+.tt .seg button{padding:9px 16px;font-size:14px;font-weight:700}
+.tt .seg button.on{background:var(--text);color:#fff}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.tcard{position:relative;background:#fff;border-radius:22px;padding:20px 22px 18px;box-shadow:var(--sh);cursor:pointer;overflow:hidden;border:2px solid transparent;transition:.15s}
+.tcard:hover{transform:translateY(-2px)}
+.tcard::after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:200px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tc) 22%,transparent),transparent);pointer-events:none}
+.tcard.on{border-color:var(--tc)}
+.rk{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:5px 12px;background:#f1f5f9;color:#475569}
+.rk.top{background:linear-gradient(90deg,#fde68a,#fcd34d);color:#78350f}
+.tc-tag{position:absolute;right:18px;top:20px;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;background:color-mix(in srgb,var(--tc) 12%,#fff);color:var(--tc);z-index:1}
+.tc-top{display:flex;align-items:center;gap:22px;margin-top:12px}
+.ring{position:relative;width:100px;height:100px;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .tav{position:absolute;inset:14px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 75%,#fff),var(--tc))}
+.tc-n{font-size:24px;font-weight:800;display:flex;align-items:center;gap:8px}
+.tc-n span{font-size:11px;font-weight:800;border-radius:8px;padding:2px 8px;background:color-mix(in srgb,var(--tc) 14%,#fff);color:var(--tc)}
+.tc-v{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.tc-p{font-size:14px;color:#64748b}
+.tc-p b{color:var(--tc)}
+.tc-bot{display:flex;flex-wrap:wrap;row-gap:12px;align-items:flex-end;gap:22px;border-top:1.5px dashed var(--line);margin-top:18px;padding-top:16px;position:relative;z-index:1}
+.tc-bot small{display:block;font-size:13px;color:#64748b;white-space:nowrap}
+.tc-bot b{font-size:22px}
+.bars{margin-left:auto;display:flex;gap:6px;align-items:flex-end}
+.bars div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bars i{display:block;width:13px;border-radius:5px;background:#e8ebf3;min-height:6px}
+.bars i.now{background:var(--tc)}
+.bars span{font-size:10px;color:#94a3b8;font-weight:600}
+
+/* ---------- OWNER list ---------- *//* ---------- OWNER list ---------- */
 .ocard{background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;overflow:hidden}
 .bulk{display:flex;align-items:center;gap:12px;background:var(--ind-l);padding:10px 16px;border-top:1px solid #e0e7ff;font-size:14px;color:var(--ind-d)}
 .bulk b{font-weight:800}
@@ -328,6 +370,7 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
   .orow>.o-st{grid-area:st;justify-self:end}.orow>.o-pr{grid-area:pr}.orow>.o-mt{grid-area:mt;justify-self:end}.orow>.o-me{display:none}
   .role-owner .panel{width:100%}
   .two{grid-template-columns:1fr}
+  .tt{gap:14px 22px}.tt-v{font-size:36px}.tt .seg{margin-left:0}
   .hdr .t{width:100%}
   .prow{grid-template-columns:1fr auto}.prow .hm{display:none}
 }
@@ -418,6 +461,7 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
 
     <!-- LIST -->
     <section id="pageList">
+      <div class="team" id="team"></div>
       <div class="stats" id="stats"></div>
       <div class="fbar" id="fbar"></div>
       <div id="bulkBar"></div>
@@ -426,7 +470,7 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
         <b>Colour guide:</b>
         <span><i style="background:var(--amber)"></i>Orange line = Pending</span>
         <span><i style="background:var(--blue)"></i>Blue = Staff checked order &amp; amount</span>
-        <span><i style="background:var(--green)"></i>Green = Owner approved</span>
+        <span><i style="background:var(--green)"></i>Green = Approved</span>
         <span><i style="background:var(--red)"></i>Red = Rejected</span>
         <span style="margin-left:auto">Click proof to open full screenshot</span>
       </div>
@@ -841,7 +885,7 @@ function renderAll(){
   }
   if (page==='report') return renderReport();
   if (page!=='list') return;
-  renderStats(); renderFilters();
+  renderStats(); renderTeam(); renderFilters();
   ROLE==='owner' ? renderOwnerList() : renderStaffList();
   $('guide').classList.toggle('hide', ROLE==='owner');
 }
@@ -863,7 +907,7 @@ function renderStats(){
     $('stats').innerHTML = `
       <div class="stat k1" onclick="nav('all')"><small>${esc(rl)} total</small><div class="v">${inr(total)}</div><div class="s">${all.length} payments</div></div>
       <div class="stat k2" onclick="nav('pending')"><small>⏳ Pending</small><div class="v">${P.length}</div><div class="s">${inr(sum(P))} waiting</div></div>
-      <div class="stat k3" onclick="nav('ready')"><small>☑️ Order/Amt checked</small><div class="v">${R.length}</div><div class="s">ready to approve</div></div>
+      <div class="stat k3" onclick="nav('ready')"><small>☑️ Order/Amt checked</small><div class="v">${R.length}</div><div class="s">${inr(sum(R))} · ready to approve</div></div>
       <div class="stat k4" onclick="nav('approved')"><small>✅ Approved</small><div class="v">${A.length}</div><div class="s">${inr(sum(A))}</div></div>
       <div class="stat k5" onclick="setRange('today')"><small>Today</small><div class="v">${inr(sum(T))}</div><div class="s">${T.length} payments</div></div>`;
   }
@@ -909,7 +953,7 @@ function renderStaffList(){
   $('bulkBar').innerHTML = '';
   if (!rows.length) { $('listBody').innerHTML = '<div class="empty">📭 No entries</div>'; return; }
   const gc = {}; entries.forEach(e => gc[e.group] = (gc[e.group]||0)+1);
-  let h = `<div class="sl-head"><div>Staff</div><div>Party</div><div>Order ID</div><div class="r">Amount</div><div>Proof</div><div>Step 1 · Staff check</div><div>Step 2 · Owner</div><div></div></div>`;
+  let h = `<div class="sl-head"><div>Staff</div><div>Party</div><div>Order ID</div><div class="r">Amount</div><div>Proof</div><div>Step 1 · Order/Amt check</div><div>Step 2 · Approve</div><div></div></div>`;
   dayGroups(rows).forEach(([d, g]) => {
     const dt = fromIso(d), ap = g.filter(e=>stOf(e)==='approved').length, lbl = dayLabel(dt);
     h += `<div class="dayh"><b>📅 ${GU_D[dt.getDay()]} · ${dmy(dt)}${lbl==='Today'||lbl==='Yesterday'?' ('+lbl+')':''}</b>
@@ -938,12 +982,88 @@ function renderStaffList(){
 }
 function step2Html(e){
   const st = stOf(e);
-  if (st==='approved') return `<span class="badge approved">✅ Approved</span><div class="by">by ${esc(e.checkedBy||'Owner')}${e.approvedAt?' · '+tm24(e.approvedAt):''}</div>`;
   if (st==='rejected') return `<span class="badge rejected">✖ Rejected</span><div class="by">by Owner${e.approvedAt?' · '+tm24(e.approvedAt):''}</div>`;
-  if (st==='ready')    return `<span class="badge ready">☑ Ready</span><div class="by">waiting for owner</div>`;
-  return `<span class="badge pending">⏳ Pending</span>`;
+  const ok = st==='approved', lockOwner = ok && e.checkedBy==='Owner';
+  return `<label class="apv ${ok?'on':''}" title="${lockOwner?'Approved by owner':''}"><input type="checkbox" class="cb cbG" ${ok?'checked':''} ${lockOwner?'disabled':''} onchange="staffApprove('${esc(e.id)}',this)"> ${ok?'Approved':'Approve'}</label>
+    <div class="by">${ok?`by ${esc(e.checkedBy||'—')}${e.approvedAt?' · '+tm24(e.approvedAt):''}`:st==='ready'?'☑ checked · ready':'⏳ pending'}</div>`;
+}
+async function staffApprove(id, cb){
+  const e = entries.find(x=>x.id===id); if (!e) return;
+  const by = STAFF[staffIdx], status = cb.checked ? 'Approved' : 'Pending';
+  if (cb.checked && !e.match && !(await ask('Order ID + amount is not checked yet (Step 1).\n\nApprove anyway?', '✓ Approve'))) { cb.checked = false; return; }
+  const prev = [e.status, e.approvedAt, e.checkedBy];
+  e.status = status; e.checkedBy = cb.checked ? by : ''; renderAll();
+  try { const r = await api('apiSetStatus', [id], status, by); e.approvedAt = cb.checked ? r.at : ''; renderAll(); toast(cb.checked ? '✅ Approved — ' + by : '↩ Approval removed'); }
+  catch(err){ [e.status, e.approvedAt, e.checkedBy] = prev; renderAll(); toast('❌ ' + err.message, 4000); }
 }
 function searchFor(p){ if ($('srch')) { $('srch').value = p; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } }
+
+/* ---------- OWNER team cards ---------- */
+const TCOL = ['#2563eb','#ea580c','#059669','#7c3aed','#db2777','#0891b2','#65a30d','#9333ea'];
+const initials = n => { const w = String(n).trim().split(/\s+/).filter(Boolean); if (!w.length) return '?';
+  if (w.length>1) return (w[0][0]+w[1][0]).toUpperCase();
+  const c = w[0].slice(1).match(/[^aeiouAEIOU\s]/); return (w[0][0] + (c ? c[0] : (w[0][1]||''))).toUpperCase(); };
+function spark(list, color){
+  const t = today0(), end = rTo < t ? rTo : t;
+  const span = Math.min(14, Math.max(2, Math.round((end - rFrom)/864e5) + 1));
+  const days = [...Array(span)].map((_,i)=> iso(addDays(end, i-span+1)));
+  const vals = days.map(d => sum(list.filter(e=>e.date===d)));
+  const W = 150, H = 40, mx = Math.max(...vals, 1);
+  const pts = vals.map((v,i)=>[ (i*(W-8)/(span-1))+4, H-4 - v/mx*(H-10) ]);
+  const last = pts[pts.length-1];
+  return `<div class="sp"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline vector-effect="non-scaling-stroke"  fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="${color}"/></svg></div>`;
+}
+function bars(list){
+  const t = today0(), end = rTo < t ? rTo : t, L = 'SMTWTFS';
+  const days = [...Array(7)].map((_,i)=> addDays(end, i-6));
+  const vals = days.map(d => sum(list.filter(e=>e.date===iso(d))));
+  const mx = Math.max(...vals, 1);
+  return `<div class="bars">${days.map((d,i)=>`<div title="${dmy(d)} · ${inr(vals[i])}"><i class="${i===6?'now':''}" style="height:${Math.max(6, Math.round(vals[i]/mx*46))}px"></i><span>${L[d.getDay()]}</span></div>`).join('')}</div>`;
+}
+function ring(pct){
+  const r = 45, c = 2*Math.PI*r;
+  return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#eef1f6" stroke-width="7"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--tc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}"/></svg>`;
+}
+function renderTeam(){
+  if (ROLE!=='owner') { $('team').innerHTML=''; return; }
+  const all = entries, rl = rangeName(), total = sum(all);
+  const P = all.filter(e=>stOf(e)==='pending'), R = all.filter(e=>stOf(e)==='ready'), A = all.filter(e=>stOf(e)==='approved');
+  const T = all.filter(e=>e.date===iso(new Date()));
+  const ranked = STAFF.map((s,i)=>({ s, i, L: all.filter(e=>e.staff===s) })).map(o=>(o.t=sum(o.L),o)).sort((a,b)=>b.t-a.t);
+  const topLbl = rangeKey==='week'?'this week':rangeKey==='today'?'today':rangeKey==='month'?'this month':'';
+  const cards = ranked.map((o,k) => {
+    const col = TCOL[o.i%8], pct = total ? Math.round(o.t/total*100) : 0;
+    const Pn = o.L.filter(e=>stOf(e)==='pending').length, An = o.L.filter(e=>stOf(e)==='approved').length;
+    return `<div class="tcard ${staffF===o.s?'on':''}" style="--tc:${col}" data-s="${esc(o.s)}" onclick="staffF=staffF===this.dataset.s?'':this.dataset.s;nav(stF)">
+      ${k===0 && o.t>0 ? `<span class="rk top">👑 Top ${topLbl}</span>` : `<span class="rk">#${k+1}</span>`}
+      ${staffF===o.s?'<span class="tc-tag">● Showing</span>':''}
+      <div class="tc-top">
+        <div class="ring">${ring(pct)}<div class="tav">${esc(initials(o.s))}</div></div>
+        <div style="min-width:0"><div class="tc-n">${esc(o.s)} <span>S${o.i+1}</span></div>
+          <div class="tc-v">${inr(o.t)}</div>
+          <div class="tc-p"><b>${pct}%</b> of team total</div></div>
+      </div>
+      <div class="tc-bot">
+        <div><small>Entries</small><b>${o.L.length}</b></div>
+        <div><small>⏳ Pending</small><b style="color:var(--amber-d)">${Pn}</b></div>
+        <div><small>✅ Approved</small><b style="color:var(--green)">${An}</b></div>
+        ${bars(o.L)}
+      </div>
+    </div>`;
+  }).join('');
+  $('team').innerHTML = `
+    <div class="tt">
+      <div><div class="tt-k">Team total · ${esc(rl)}</div><div class="tt-v">${inr(total)}</div></div>
+      <div class="tt-s" onclick="staffF='';nav('all')"><small>Entries</small><b>${all.length}</b></div>
+      <div class="tt-s" onclick="staffF='';nav('pending')"><small>⏳ Pending</small><b style="color:var(--amber-d)">${P.length}</b></div>
+      <div class="tt-s" onclick="staffF='';nav('ready')"><small>☑ Checked</small><b style="color:var(--blue)">${R.length}</b></div>
+      <div class="tt-s" onclick="staffF='';nav('approved')"><small>✅ Approved</small><b style="color:var(--green)">${A.length}</b></div>
+      <div class="tt-s" onclick="setRange('today')"><small>Today</small><b>${inr(sum(T))}</b></div>
+      <div class="seg"><button class="${!staffF?'on':''}" onclick="staffF='';nav(stF)">All</button>${STAFF.map(s=>`<button class="${staffF===s?'on':''}" data-s="${esc(s)}" onclick="staffF=this.dataset.s;nav(stF)">${esc(s)}</button>`).join('')}</div>
+    </div>
+    <div class="tm-grid">${cards}</div>`;
+}
 
 /* ---------- OWNER sidebar + list + panel ---------- */
 function renderSide(){
@@ -957,6 +1077,7 @@ function renderSide(){
 }
 function renderOwnerList(){
   const rows = visible();
+  if (curId && !rows.some(e=>e.id===curId)) curId = null;
   renderBulk();
   if (!rows.length) { $('listBody').innerHTML = '<div class="ocard"><div class="oempty">📭 No payments here</div></div>'; renderPanel(); return; }
   const allSel = rows.every(e=>selected.has(e.id));
@@ -1039,7 +1160,7 @@ function renderPanel(){
       <div class="stp"><span class="no ${e.match?'d':''}">1</span>Order + amount checked
         <span class="rt">${e.match?`${esc(e.matchBy)}${e.matchAt?' · '+tm24(e.matchAt):''}`:`<button class="btn sm" onclick="panelMatch()">☑ Check now</button>`}</span></div>
       <div class="stp"><span class="no ${st==='approved'?'g':st==='rejected'?'':'w'}">2</span>Owner approval
-        <span class="rt">${st==='approved'?`<span class="badge approved">approved ${tm24(e.approvedAt)}</span>`:st==='rejected'?`<span class="badge rejected">rejected</span>`:`<span class="badge pending">waiting</span>`}</span></div>
+        <span class="rt">${st==='approved'?`<span class="badge approved">✓ ${esc(e.checkedBy||'')} · ${tm24(e.approvedAt)}</span>`:st==='rejected'?`<span class="badge rejected">rejected</span>`:`<span class="badge pending">waiting</span>`}</span></div>
     </div>
     ${st==='approved'||st==='rejected'
       ? `<button class="bigA undo" onclick="setOne('Pending')">↩ Undo ${st==='approved'?'approval':'reject'}</button>`
