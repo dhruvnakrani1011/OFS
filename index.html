@@ -116,7 +116,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 
 .day{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border-radius:12px;padding:10px 14px;margin:14px 0 4px;font-weight:800}
 .day span{font-weight:500;color:#475569;font-size:14px}
-.ent{display:grid;grid-template-columns:44px 1.6fr 1fr auto 56px 170px 74px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.ent{display:grid;grid-template-columns:40px 1.5fr .9fr auto 118px 56px 150px 74px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
 .ent:last-child{border-bottom:0}
 .tag{color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;text-align:center}
 .pn{font-weight:700;cursor:pointer}
@@ -192,10 +192,11 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
   .two{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}.stats .t{grid-column:1/3}
   .staff{font-size:13px;padding:10px 4px;gap:5px}
-  .ent{grid-template-columns:46px 1fr auto;grid-template-areas:"ph pn amt" "ph oid who" "ph ck act";gap:4px 10px;padding:12px 2px}
+  .ent{grid-template-columns:46px 1fr auto;grid-template-areas:"ph pn amt" "ph oid who" "ph mt mt" "ph ck act";gap:4px 10px;padding:12px 2px}
   .ent .c-ph{grid-area:ph;align-self:start}.ent .c-pn{grid-area:pn}.ent .c-amt{grid-area:amt}
-  .ent .c-oid{grid-area:oid}.ent .c-who{grid-area:who;justify-self:end}.ent .c-ck{grid-area:ck;margin-top:4px}.ent .c-act{grid-area:act;margin-top:4px}
+  .ent .c-oid{grid-area:oid}.ent .c-who{grid-area:who;justify-self:end}.ent .c-ck{grid-area:ck;margin-top:4px}.ent .c-act{grid-area:act;margin-top:4px}.ent .c-mt{grid-area:mt;margin-top:4px}
   .head{display:none!important}
+  .rangeBar .refresh{display:none}
   .pt{grid-template-columns:1fr auto;gap:2px 10px}
   .pt .hm{display:none}
   .xl{margin-left:0}
@@ -203,7 +204,14 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 </style>
 <style>
 /* ---- v4 additions ---- */
-#calModal{z-index:70}#imgModal{z-index:72}#askModal{z-index:75}
+#calModal{z-index:70}
+.mt{display:flex;align-items:center;gap:6px;cursor:pointer;margin:0}
+.mt input{width:22px;height:22px;accent-color:var(--blue);cursor:pointer;margin:0}
+.mt span{font-size:11px;font-weight:800;padding:3px 7px;border-radius:7px;background:#f1f5f9;color:#475569;line-height:1.2}
+.mt span.on{background:var(--blue-l);color:var(--blue-d)}
+.refresh{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:0 16px;font-weight:800;font-size:14px;flex:none}
+.refresh:hover{border-color:var(--blue);color:var(--blue)}
+.refresh.spinning span{display:inline-block;animation:s .8s linear infinite}#imgModal{z-index:72}#askModal{z-index:75}
 .login{position:fixed;inset:0;z-index:80;background:linear-gradient(135deg,#1e3a8a,#6d28d9);display:flex;align-items:center;justify-content:center;padding:16px}
 .login.hide{display:none}
 .lbox{background:#fff;border-radius:22px;padding:28px 24px;width:360px;max-width:100%;box-shadow:0 30px 60px rgba(0,0,0,.3);text-align:center}
@@ -269,6 +277,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
       <button class="on" id="tabNew" onclick="showTab('new')">➕ New Entry</button>
       <button id="tabList" onclick="showTab('list')">📋 All Entries</button>
     </div>
+    <button class="ownerBtn" onclick="refreshAll()" title="Refresh">🔄</button>
     <button class="ownerBtn" id="setBtn" onclick="openSettings()" style="display:none">⚙️ Settings</button>
     <button class="ownerBtn" onclick="logout()"><span class="role" id="roleTag">Staff</span> Logout</button>
   </div></div>
@@ -310,7 +319,8 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
   <section id="pageList" style="display:none">
     <div class="card">
       <div class="qchips" id="rangeChips"></div>
-      <div class="rangeBar"><button type="button" class="dateBtn" id="rangeBtn" onclick="pickRange()"></button></div>
+      <div class="rangeBar"><button type="button" class="dateBtn" id="rangeBtn" onclick="pickRange()"></button>
+        <button type="button" class="refresh" id="refreshBtn" onclick="refreshAll()" title="Refresh"><span>🔄</span> Refresh</button></div>
       <div class="stats">
         <div class="stat t"><small id="sTotalLbl">Total for selected dates</small><div id="sTotal">₹0</div></div>
         <div class="stat"><small>Payments</small><div id="sCount">0</div></div>
@@ -427,7 +437,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 /* ===================================================================
    👇 Paste your Apps Script /exec link here (only this one line)
    =================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbyT73KSfyzOTQg4szajXvPbO9PFhiUWDUT6uGGD9ZJXeSJnVLPAT6HuAk4jdhtwDdI/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbybImFcH6zNgyu47KaDDeR_TNHLsxHshQ9FfqfuH4FUhDynjhsRLvWTehncOHYeKNxz/exec';
 /* =================================================================== */
 
 let STAFF = ['Staff 1','Staff 2','Staff 3'];
@@ -743,7 +753,7 @@ function renderDateView(rows){
   const groups = {};
   rows.forEach(e => (groups[e.date] = groups[e.date] || []).push(e));
   let h = `<div class="ent head" style="color:var(--muted);font-size:12px;font-weight:600;border:0;padding-bottom:0">
-    <div>By</div><div>Party</div><div>Order ID</div><div style="text-align:right">Amount</div><div>Photo</div><div>Check</div><div></div></div>`;
+    <div>By</div><div>Party</div><div>Order ID</div><div style="text-align:right">Amount</div><div>Order/Amt ✓</div><div>Photo</div><div>Payment ✓</div><div></div></div>`;
   Object.keys(groups).sort().reverse().forEach(d => {
     const g = groups[d], dt = fromIso(d);
     h += `<div class="day"><div>📅 ${dayLabel(dt)} · ${dmy(dt)}</div><span>${g.length} payments · Total <b>${inr(g.reduce((s,e)=>s+e.amount,0))}</b></span></div>`;
@@ -757,6 +767,8 @@ function renderDateView(rows){
           ${e.note?`<div class="mini">📝 ${esc(e.note)}</div>`:''}</div>
         <div class="c-oid">${esc(e.orderId)} <span class="mini">· ${esc(e.method)}</span></div>
         <div class="c-amt amt">${inr(e.amount)}</div>
+        <div class="c-mt"><label class="mt" title="Order ID and amount verified"><input type="checkbox" ${e.match?'checked':''} onchange="toggleMatch('${esc(e.id)}',this)">
+          <span class="${e.match?'on':''}">${e.match?'✓ '+esc(e.matchBy||'Matched'):'Order/Amt'}</span></label></div>
         <div class="c-ph">${n?`<div class="thumbs"><img class="thumb" loading="lazy" src="${thumbUrl(e.fileIds[0])}" onerror="photoFallback(this,'${esc(e.fileIds[0])}')" onclick="openEntryGal('${esc(e.id)}')">${n>1?`<span class="cnt">${n}</span>`:''}</div>`:''}</div>
         <div class="c-ck"><label class="chk"><input type="checkbox" ${ok?'checked':''} onchange="toggle('${esc(e.id)}',this)">
           <span class="st ${ok?'a':'p'}">${ok?'✓ Approved':'Pending'}</span></label>${ok&&e.checkedBy?`<div class="mini">✔ ${esc(e.checkedBy)}</div>`:''}</div>
@@ -819,6 +831,23 @@ async function toggle(id, cb){
   e.status = cb.checked ? 'Approved' : 'Pending'; e.checkedBy = cb.checked ? by : ''; renderList();
   try { await api('apiSetStatus', id, cb.checked, by); toast(cb.checked ? '✅ Approved — ' + by : '⏳ Marked Pending'); }
   catch(err){ [e.status, e.checkedBy] = prev; renderList(); toast('❌ ' + err.message, 4000); }
+}
+
+/* second check: Order ID + Amount */
+async function toggleMatch(id, cb){
+  const e = entries.find(x=>x.id===id); if (!e) return;
+  const by = STAFF[staffIdx], prev = [e.match, e.matchBy];
+  e.match = cb.checked; e.matchBy = cb.checked ? by : ''; renderList();
+  try { await api('apiSetMatch', id, cb.checked, by); toast(cb.checked ? '✅ Order ID & amount checked — ' + by : 'Order check removed'); }
+  catch(err){ [e.match, e.matchBy] = prev; renderList(); toast('❌ ' + err.message, 4000); }
+}
+
+/* refresh */
+async function refreshAll(){
+  const b = $('refreshBtn'); b.classList.add('spinning'); b.disabled = true;
+  try { applyConfig(await api('apiConfig')); await loadList(); toast('🔄 Updated'); }
+  catch(e){ toast('❌ ' + e.message, 4000); }
+  b.classList.remove('spinning'); b.disabled = false;
 }
 
 /* edit */
@@ -895,14 +924,15 @@ async function saveSettings(){
 /* excel */
 function exportExcel(){
   const rows = visible().map(e => ({ 'Date': dmy(fromIso(e.date)), 'Staff': e.staff, 'Party': e.party, 'Payment Party': e.payer,
-    'Order ID': e.orderId, 'Amount': e.amount, 'Method': e.method, 'Status': e.status, 'Checked By': e.checkedBy, 'Note': e.note,
+    'Order ID': e.orderId, 'Amount': e.amount, 'Method': e.method, 'Order/Amt Check': e.match ? 'Yes' : '', 'Order Checked By': e.matchBy,
+    'Status': e.status, 'Checked By': e.checkedBy, 'Note': e.note,
     'Screenshots': e.fileIds.map(f=>'https://drive.google.com/file/d/'+f+'/view').join('\n') }));
   if (!rows.length) return toast('No entries');
   const name = `Payments_${dmy(rFrom)}_to_${dmy(rTo)}`;
   try {
     if (!window.XLSX) throw 0;
     const ws = XLSX.utils.json_to_sheet(rows);
-    ws['!cols'] = [{wch:12},{wch:10},{wch:26},{wch:26},{wch:12},{wch:10},{wch:8},{wch:10},{wch:10},{wch:28},{wch:50}];
+    ws['!cols'] = [{wch:12},{wch:10},{wch:26},{wch:26},{wch:12},{wch:10},{wch:8},{wch:14},{wch:14},{wch:10},{wch:12},{wch:28},{wch:50}];
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Payments');
     XLSX.writeFile(wb, name + '.xlsx');
   } catch(e){
