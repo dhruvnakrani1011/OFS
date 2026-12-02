@@ -116,9 +116,9 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 
 .day{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border-radius:12px;padding:10px 14px;margin:14px 0 4px;font-weight:800}
 .day span{font-weight:500;color:#475569;font-size:14px}
-.ent{display:grid;grid-template-columns:40px 1.5fr .9fr auto 118px 56px 150px 74px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.ent{display:grid;grid-template-columns:84px 1.5fr .9fr auto 118px 56px 150px 74px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
 .ent:last-child{border-bottom:0}
-.tag{color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;text-align:center}
+.tag{color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;text-align:center;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .pn{font-weight:700;cursor:pointer}
 .pn:hover{color:var(--blue)}
 .mini{color:var(--muted);font-size:12px;font-weight:500}
@@ -761,7 +761,7 @@ function renderDateView(rows){
       const si = Math.max(0, STAFF.indexOf(e.staff)), ok = e.status==='Approved', n = e.fileIds.length;
       const split = gCount[e.group] > 1 ? `<span class="split">🔗 split ×${gCount[e.group]}</span>` : '';
       h += `<div class="ent">
-        <div class="c-who"><span class="tag c${si%5}" title="${esc(e.staff)}">S${si+1}</span></div>
+        <div class="c-who"><span class="tag c${si%5}">${esc(e.staff)}</span></div>
         <div class="c-pn"><span class="pn" data-p="${esc(e.party)}" onclick="filterParty(this.dataset.p)">${esc(e.party)}</span>${split}
           ${e.payer && e.payer.toLowerCase()!==e.party.toLowerCase()?`<div class="payer">💳 ${esc(e.payer)}</div>`:''}
           ${e.note?`<div class="mini">📝 ${esc(e.note)}</div>`:''}</div>
