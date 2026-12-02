@@ -116,7 +116,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 
 .day{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border-radius:12px;padding:10px 14px;margin:14px 0 4px;font-weight:800}
 .day span{font-weight:500;color:#475569;font-size:14px}
-.ent{display:grid;grid-template-columns:44px 1.6fr 1fr auto 56px 150px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.ent{display:grid;grid-template-columns:44px 1.6fr 1fr auto 56px 170px 74px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
 .ent:last-child{border-bottom:0}
 .tag{color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;text-align:center}
 .pn{font-weight:700;cursor:pointer}
@@ -178,15 +178,23 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 .spin{display:inline-block;width:16px;height:16px;border:2.5px solid #cbd5e1;border-top-color:var(--blue);border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 
+.c-act{display:flex;gap:4px;justify-content:flex-end}
+.ib{border:1px solid var(--line);background:#fff;border-radius:9px;width:32px;height:32px;font-size:14px;display:grid;place-items:center}
+.ib:hover{border-color:var(--blue)}.ib.del:hover{border-color:var(--red);background:#fef2f2}
+.same{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700;margin-left:6px;color:var(--blue-d)}
+.payer{color:#7c3aed;font-size:12px;font-weight:600}
+.stRow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.stRow .dot{flex:none}
 @media(max-width:700px){
   .top-in{gap:8px}.brand{width:100%}
-  .seg{flex:1}.seg button{flex:1;padding:9px 6px}
+  .seg{flex:1 1 100%;order:3}.seg button{flex:1;padding:9px 6px;white-space:nowrap;font-size:13px}
+  .ownerBtn{flex:1}
   .two{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}.stats .t{grid-column:1/3}
   .staff{font-size:13px;padding:10px 4px;gap:5px}
-  .ent{grid-template-columns:46px 1fr auto;grid-template-areas:"ph pn amt" "ph oid who" "ph ck ck";gap:4px 10px;padding:12px 2px}
+  .ent{grid-template-columns:46px 1fr auto;grid-template-areas:"ph pn amt" "ph oid who" "ph ck act";gap:4px 10px;padding:12px 2px}
   .ent .c-ph{grid-area:ph;align-self:start}.ent .c-pn{grid-area:pn}.ent .c-amt{grid-area:amt}
-  .ent .c-oid{grid-area:oid}.ent .c-who{grid-area:who;justify-self:end}.ent .c-ck{grid-area:ck;margin-top:4px}
+  .ent .c-oid{grid-area:oid}.ent .c-who{grid-area:who;justify-self:end}.ent .c-ck{grid-area:ck;margin-top:4px}.ent .c-act{grid-area:act;margin-top:4px}
   .head{display:none!important}
   .pt{grid-template-columns:1fr auto;gap:2px 10px}
   .pt .hm{display:none}
@@ -203,6 +211,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
       <button class="on" id="tabNew" onclick="showTab('new')">➕ નવી એન્ટ્રી</button>
       <button id="tabList" onclick="showTab('list')">📋 બધી એન્ટ્રી</button>
     </div>
+    <button class="ownerBtn" id="setBtn" onclick="openStaffSet()" style="display:none">⚙️ સ્ટાફ</button>
     <button class="ownerBtn" id="ownerBtn" onclick="ownerClick()">🔒 માલિક</button>
   </div></div>
 
@@ -220,6 +229,9 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
       <label class="l">પાર્ટીનું નામ <span class="req">*</span></label>
       <input class="in" id="fParty" list="partyList" placeholder="જેમ કે: Shree Ganesh Textiles" autocomplete="off">
       <datalist id="partyList"></datalist>
+
+      <label class="l">પેમેન્ટ પાર્ટીનું નામ <span class="req">*</span> <button type="button" class="same" onclick="$('fPayer').value=$('fParty').value">= પાર્ટી જેવું જ</button></label>
+      <input class="in" id="fPayer" list="partyList" placeholder="જેના નામે / ખાતામાંથી પેમેન્ટ આવ્યું" autocomplete="off">
 
       <div class="two">
         <div><label class="l">Order ID <span class="req">*</span></label>
@@ -272,7 +284,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 
       <div class="toolbar">
         <div class="search"><span>🔍</span>
-          <input class="in" id="pSearch" list="partyList" placeholder="પાર્ટી શોધો…" autocomplete="off">
+          <input class="in" id="pSearch" list="partyList" placeholder="પાર્ટી / પેમેન્ટ પાર્ટી / Order ID શોધો…" autocomplete="off">
           <button class="clr" id="pClr" onclick="clearSearch()">✕</button></div>
         <div class="viewSeg">
           <button class="on" id="vDate" onclick="setView('date')">📅 તારીખ પ્રમાણે</button>
@@ -282,7 +294,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 
       <div class="fil" id="filterRow"></div>
       <div id="listBody"><div class="empty"><span class="spin"></span>લોડ થાય છે…</div></div>
-      <div class="foot">✅ ખાનામાં ટીક કરો એટલે જ Approved થાય · ટીક ન હોય તો Pending રહે · ટીક ફક્ત તમે (માલિક) કરી શકશો</div>
+      <div class="foot">✅ ચેક કરીને ટીક કરો એટલે Approved થાય (ઉપર પસંદ કરેલા સ્ટાફના નામે નોંધાય) · ✏️ = સુધારો · 🗑️ Delete ફક્ત માલિક</div>
     </div>
   </section>
 </div>
@@ -323,12 +335,44 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
   </div>
 </div>
 
+<!-- edit -->
+<div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
+  <div class="box" style="width:520px">
+    <h2 style="margin:0 0 4px">✏️ એન્ટ્રી સુધારો</h2>
+    <div class="mini" id="eInfo"></div>
+    <label class="l">પાર્ટીનું નામ *</label><input class="in" id="eParty" list="partyList" autocomplete="off">
+    <label class="l">પેમેન્ટ પાર્ટીનું નામ * <button type="button" class="same" onclick="$('ePayer').value=$('eParty').value">= પાર્ટી જેવું જ</button></label>
+    <input class="in" id="ePayer" list="partyList" autocomplete="off">
+    <div class="two">
+      <div><label class="l">Order ID *</label><input class="in" id="eOrder" style="text-transform:uppercase" autocomplete="off"></div>
+      <div><label class="l">રકમ *</label><div class="rupee"><span>₹</span><input class="in amtIn" id="eAmount" inputmode="numeric" autocomplete="off"></div></div>
+    </div>
+    <div class="two">
+      <div><label class="l">તારીખ</label><button type="button" class="dateBtn" id="eDateBtn" onclick="pickEditDate()"></button></div>
+      <div><label class="l">પેમેન્ટ રીત</label><div class="mchips" id="eMChips"></div></div>
+    </div>
+    <label class="l">નોંધ</label><input class="in" id="eNote" autocomplete="off">
+    <div class="mbtns"><button class="b" onclick="closeEdit()">રદ</button><button class="b ok" id="eSave" onclick="saveEdit()">✅ સુધારો સેવ કરો</button></div>
+  </div>
+</div>
+
+<!-- staff settings -->
+<div class="modal" id="staffModal" onclick="if(event.target===this)$('staffModal').classList.remove('show')">
+  <div class="box" style="width:400px">
+    <h2 style="margin:0 0 4px">⚙️ સ્ટાફનાં નામ</h2>
+    <div class="mini" style="margin-bottom:12px">નામ બદલશો તો જૂની એન્ટ્રીમાં પણ નવું નામ આવી જશે</div>
+    <div id="stList"></div>
+    <button class="b" onclick="stAdd()">➕ સ્ટાફ ઉમેરો</button>
+    <div class="mbtns"><button class="b" onclick="$('staffModal').classList.remove('show')">રદ</button><button class="b ok" onclick="stSave()">✅ સેવ કરો</button></div>
+  </div>
+</div>
+
 <!-- confirm -->
 <div class="modal" id="askModal">
   <div class="box" style="width:360px">
     <h2 style="margin:0 0 8px">⚠️ ધ્યાન આપો</h2>
     <div id="askText" style="line-height:1.5"></div>
-    <div class="mbtns"><button class="b" id="askNo">ના</button><button class="b ok" id="askYes">હા, સેવ કરો</button></div>
+    <div class="mbtns"><button class="b" id="askNo">ના</button><button class="b ok" id="askYes">હા</button></div>
   </div>
 </div>
 
@@ -336,7 +380,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 
 <script>
 let STAFF = ['સ્ટાફ 1','સ્ટાફ 2','સ્ટાફ 3'];
-let METHODS = ['UPI','Cash','Bank Transfer','Cheque'];
+let METHODS = ['UPI','Cash','LLP'];
 let PARTIES = [];
 let staffIdx = 0, method = 'UPI', entryDate = new Date(), photo = null;
 let isOwner = false, ownerPin = '';
@@ -363,7 +407,7 @@ function dayLabel(d){ const t=today0(); return same(d,t)?'આજે':same(d,addD
 /* ===================================================================
    👇 Apps Script Deploy પછી મળેલી /exec link અહીં મૂકો (ફક્ત આ એક જ લાઈન)
    =================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbxdhXs29-YGQSHhtBMpQU3yZlD5E0KbhBrovfwFQ_-qovKvkXJ9dTvzJIYhAS6iD870/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyUsXZsdwNr_sxgNQo5KcX9hoSX9DoEhZOSbPMju8VrBT5K9GJVgFQaQKAvy0siIqvj/exec';
 /* =================================================================== */
 
 async function api(fn, ...args){
@@ -380,9 +424,9 @@ async function api(fn, ...args){
   if (!j.ok) throw new Error(j.error || 'Error');
   return j.result;
 }
-function ask(text){
+function ask(text, yes){
   return new Promise(res => {
-    $('askText').textContent = text; $('askModal').classList.add('show');
+    $('askText').textContent = text; $('askYes').textContent = yes || 'હા, સેવ કરો'; $('askModal').classList.add('show');
     $('askYes').onclick = () => { $('askModal').classList.remove('show'); res(true); };
     $('askNo').onclick  = () => { $('askModal').classList.remove('show'); res(false); };
   });
@@ -482,12 +526,15 @@ function loadImage(file){
 }
 function clearPhoto(){ photo=null; $('dropEmpty').style.display='flex'; $('dropFull').style.display='none'; $('drop').classList.remove('has'); }
 
+function addParties(...ps){ ps.forEach(p=>{ if (p && !PARTIES.some(x=>x.toLowerCase()===p.toLowerCase())) PARTIES.unshift(p); }); renderParties(); }
+document.querySelectorAll('#eAmount').forEach(el=>el.addEventListener('input', e => { const v=e.target.value.replace(/[^0-9]/g,''); e.target.value = v ? Number(v).toLocaleString('en-IN') : ''; }));
 $('fAmount').addEventListener('input', e => { const v=e.target.value.replace(/[^0-9]/g,''); e.target.value = v ? Number(v).toLocaleString('en-IN') : ''; });
 
 async function save(force){
-  const d = { staff: STAFF[staffIdx], party: $('fParty').value.trim(), orderId: $('fOrder').value.trim().toUpperCase(),
+  const d = { staff: STAFF[staffIdx], party: $('fParty').value.trim(), payer: $('fPayer').value.trim(), orderId: $('fOrder').value.trim().toUpperCase(),
     amount: $('fAmount').value.replace(/[^0-9.]/g,''), date: iso(entryDate), method, note: $('fNote').value.trim(), photo, force: !!force };
   if (!d.party)   { $('fParty').focus();  return toast('પાર્ટીનું નામ નાખો'); }
+  if (!d.payer)   { $('fPayer').focus();  return toast('પેમેન્ટ પાર્ટીનું નામ નાખો'); }
   if (!d.orderId) { $('fOrder').focus();  return toast('Order ID નાખો'); }
   if (!(Number(d.amount)>0)) { $('fAmount').focus(); return toast('રકમ નાખો'); }
   if (!photo) return toast('📋 સ્ક્રીનશોટ પેસ્ટ કરો');
@@ -495,8 +542,8 @@ async function save(force){
   try {
     const r = await api('apiAdd', d);
     if (r.duplicate) { b.disabled=false; b.textContent='✅ સેવ કરો'; if (await ask(r.error + '\n\nતો પણ સેવ કરવું છે?')) return save(true); return; }
-    if (!PARTIES.some(p=>p.toLowerCase()===d.party.toLowerCase())) { PARTIES.unshift(d.party); renderParties(); }
-    $('fParty').value=''; $('fOrder').value=''; $('fAmount').value=''; $('fNote').value=''; clearPhoto();
+    addParties(d.party, d.payer);
+    $('fParty').value=''; $('fPayer').value=''; $('fOrder').value=''; $('fAmount').value=''; $('fNote').value=''; clearPhoto();
     toast('✅ સેવ થઈ ગયું — ' + d.party + ' · ' + inr(d.amount), 3200);
     $('fParty').focus();
   } catch(e){ toast('❌ ' + e.message, 5000); }
@@ -535,7 +582,7 @@ function clearSearch(){ $('pSearch').value=''; renderList(); }
 $('pSearch').addEventListener('input', renderList);
 function filterParty(p){ $('pSearch').value=p; setView('date'); window.scrollTo({top:0,behavior:'smooth'}); }
 
-function base(){ const q=$('pSearch').value.trim().toLowerCase(); return q ? entries.filter(e=>e.party.toLowerCase().includes(q)) : entries; }
+function base(){ const q=$('pSearch').value.trim().toLowerCase(); return q ? entries.filter(e=>e.party.toLowerCase().includes(q) || e.payer.toLowerCase().includes(q) || e.orderId.toLowerCase().includes(q)) : entries; }
 function visible(){ return base().filter(e => filter==='all' ? true : filter==='pending' ? e.status!=='Approved' : e.staff===filter); }
 
 function renderList(){
@@ -560,7 +607,7 @@ function renderDateView(rows){
   const groups = {};
   rows.forEach(e => (groups[e.date] = groups[e.date] || []).push(e));
   let h = `<div class="ent head" style="color:var(--muted);font-size:12px;font-weight:600;border:0;padding-bottom:0">
-    <div>કોણે</div><div>પાર્ટી</div><div>Order ID</div><div style="text-align:right">રકમ</div><div>ફોટો</div><div>ચેક કરો</div></div>`;
+    <div>કોણે</div><div>પાર્ટી</div><div>Order ID</div><div style="text-align:right">રકમ</div><div>ફોટો</div><div>ચેક કરો</div><div></div></div>`;
   Object.keys(groups).sort().reverse().forEach(d => {
     const g = groups[d], dt = fromIso(d), lbl = dayLabel(dt);
     h += `<div class="day"><div>📅 ${lbl} · ${dmy(dt)}</div><span>${g.length} એન્ટ્રી · કુલ <b>${inr(g.reduce((s,e)=>s+e.amount,0))}</b></span></div>`;
@@ -568,12 +615,13 @@ function renderDateView(rows){
       const si = Math.max(0, STAFF.indexOf(e.staff)), ok = e.status==='Approved';
       h += `<div class="ent">
         <div class="c-who"><span class="tag c${si%5}">S${si+1}</span></div>
-        <div class="c-pn"><span class="pn" data-p="${esc(e.party)}" onclick="filterParty(this.dataset.p)">${esc(e.party)}</span>${e.note?`<div class="mini">📝 ${esc(e.note)}</div>`:''}</div>
+        <div class="c-pn"><span class="pn" data-p="${esc(e.party)}" onclick="filterParty(this.dataset.p)">${esc(e.party)}</span>${e.payer && e.payer.toLowerCase()!==e.party.toLowerCase()?`<div class="payer">💳 ${esc(e.payer)}</div>`:''}${e.note?`<div class="mini">📝 ${esc(e.note)}</div>`:''}</div>
         <div class="c-oid">${esc(e.orderId)} <span class="mini">· ${esc(e.method)}</span></div>
         <div class="c-amt amt">${inr(e.amount)}</div>
         <div class="c-ph">${e.fileId?`<img class="thumb" loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(e.fileId)}&sz=w200" onerror="photoFallback(this,'${esc(e.fileId)}')" onclick="openImg('${esc(e.fileId)}','${esc(e.photoUrl)}',this)">`:''}</div>
-        <div class="c-ck"><label class="chk"><input type="checkbox" ${ok?'checked':''} ${isOwner?'':'disabled title="ફક્ત માલિક"'} onchange="toggle('${esc(e.id)}',this)">
-          <span class="st ${ok?'a':'p'}">${ok?'✓ Approved':'Pending'}</span></label></div>
+        <div class="c-ck"><label class="chk"><input type="checkbox" ${ok?'checked':''} onchange="toggle('${esc(e.id)}',this)">
+          <span class="st ${ok?'a':'p'}">${ok?'✓ Approved':'Pending'}</span></label>${ok&&e.checkedBy?`<div class="mini">✔ ${esc(e.checkedBy)}</div>`:''}</div>
+        <div class="c-act"><button class="ib" title="સુધારો" onclick="openEdit('${esc(e.id)}')">✏️</button>${isOwner?`<button class="ib del" title="Delete" onclick="delEntry('${esc(e.id)}')">🗑️</button>`:''}</div>
       </div>`;
     });
   });
@@ -615,16 +663,70 @@ function openImg(id, url, thumb){
 
 /* approve */
 async function toggle(id, cb){
-  if (!isOwner) { cb.checked=!cb.checked; return toast('🔒 ફક્ત માલિક ટીક કરી શકે'); }
   const e = entries.find(x=>x.id===id); if (!e) return;
-  const prev = e.status; e.status = cb.checked ? 'Approved' : 'Pending'; renderList();
-  try { await api('apiSetStatus', id, cb.checked, ownerPin); }
-  catch(err){ e.status=prev; renderList(); toast('❌ ' + err.message, 4000); }
+  const by = STAFF[staffIdx], prev = [e.status, e.checkedBy];
+  e.status = cb.checked ? 'Approved' : 'Pending'; e.checkedBy = cb.checked ? by : ''; renderList();
+  try { await api('apiSetStatus', id, cb.checked, by); toast(cb.checked ? '✅ Approved — ' + by : '⏳ Pending કર્યું'); }
+  catch(err){ [e.status, e.checkedBy] = prev; renderList(); toast('❌ ' + err.message, 4000); }
+}
+
+/* edit */
+let editId = null, eMethod = 'UPI', eDate = new Date();
+function renderEMethods(){ $('eMChips').innerHTML = METHODS.map(m=>`<button type="button" class="mchip ${m===eMethod?'on':''}" onclick="eMethod='${esc(m)}';renderEMethods()">${esc(m)}</button>`).join(''); }
+function renderEDate(){ $('eDateBtn').innerHTML = `<span class="ic">📅</span><span><b>${dmy(eDate)}</b><small>${dayLabel(eDate)}</small></span><span class="chev">▾</span>`; }
+function pickEditDate(){ openCal({ mode:'single', a:eDate, onDone:d=>{ eDate=d; renderEDate(); } }); }
+function openEdit(id){
+  const e = entries.find(x=>x.id===id); if (!e) return;
+  editId = id; eMethod = e.method; eDate = fromIso(e.date);
+  $('eParty').value = e.party; $('ePayer').value = e.payer; $('eOrder').value = e.orderId;
+  $('eAmount').value = Number(e.amount).toLocaleString('en-IN'); $('eNote').value = e.note;
+  $('eInfo').textContent = 'એન્ટ્રી: ' + e.staff + ' · ' + e.created + (e.edited ? ' · છેલ્લો સુધારો: ' + e.edited : '');
+  renderEMethods(); renderEDate(); $('editModal').classList.add('show');
+}
+function closeEdit(){ $('editModal').classList.remove('show'); editId=null; }
+async function saveEdit(force){
+  const d = { party:$('eParty').value.trim(), payer:$('ePayer').value.trim(), orderId:$('eOrder').value.trim().toUpperCase(),
+    amount:$('eAmount').value.replace(/[^0-9.]/g,''), date: iso(eDate), method: eMethod, note:$('eNote').value.trim(),
+    by: STAFF[staffIdx], force: !!force };
+  if (!d.party || !d.payer || !d.orderId || !(Number(d.amount)>0)) return toast('બધાં * વાળાં ખાનાં ભરો');
+  const b = $('eSave'); b.disabled = true;
+  try {
+    const r = await api('apiUpdate', editId, d);
+    b.disabled = false;
+    if (r.duplicate) { if (await ask(r.error + '\n\nતો પણ સેવ કરવું છે?')) return saveEdit(true); return; }
+    addParties(d.party, d.payer); closeEdit(); toast('✅ સુધારો સેવ થયો'); loadList();
+  } catch(e){ b.disabled = false; toast('❌ ' + e.message, 5000); }
+}
+
+/* delete (owner only) */
+async function delEntry(id){
+  const e = entries.find(x=>x.id===id); if (!e || !isOwner) return;
+  if (!(await ask(`${e.party} · ${e.orderId} · ${inr(e.amount)}\n\nઆ એન્ટ્રી કાયમ માટે delete કરવી છે?`, '🗑️ હા, Delete'))) return;
+  try { await api('apiDelete', id, ownerPin); entries = entries.filter(x=>x.id!==id); renderList(); toast('🗑️ Delete થઈ ગઈ'); }
+  catch(err){ toast('❌ ' + err.message, 4000); }
+}
+
+/* staff names (owner) */
+let stDraft = [];
+function openStaffSet(){ stDraft = STAFF.slice(); stRender(); $('staffModal').classList.add('show'); }
+function stRender(){
+  $('stList').innerHTML = stDraft.map((n,i)=>`<div class="stRow"><span class="dot c${i%5}">${i+1}</span>
+    <input class="in" value="${esc(n)}" oninput="stDraft[${i}]=this.value">
+    ${stDraft.length>1?`<button class="ib del" onclick="stDraft.splice(${i},1);stRender()">✕</button>`:''}</div>`).join('');
+}
+function stAdd(){ if (stDraft.length>=8) return toast('વધુમાં વધુ 8'); stDraft.push('સ્ટાફ ' + (stDraft.length+1)); stRender(); }
+async function stSave(){
+  try {
+    STAFF = await api('apiSaveStaff', stDraft, ownerPin);
+    staffIdx = Math.min(staffIdx, STAFF.length-1); renderStaff();
+    $('staffModal').classList.remove('show'); toast('✅ સ્ટાફનાં નામ સેવ થયાં');
+    if ($('pageList').style.display!=='none') loadList();
+  } catch(e){ toast('❌ ' + e.message, 4000); }
 }
 
 /* owner */
 function ownerClick(){
-  if (isOwner){ isOwner=false; ownerPin=''; $('ownerBtn').textContent='🔒 માલિક'; $('ownerBtn').classList.remove('on'); renderList(); return; }
+  if (isOwner){ isOwner=false; ownerPin=''; $('setBtn').style.display='none'; $('ownerBtn').textContent='🔒 માલિક'; $('ownerBtn').classList.remove('on'); renderList(); return; }
   $('pinInput').value=''; $('pinModal').classList.add('show'); setTimeout(()=>$('pinInput').focus(),50);
 }
 function closePin(){ $('pinModal').classList.remove('show'); }
@@ -634,22 +736,22 @@ async function submitPin(){
   try {
     if (!(await api('apiCheckPin', pin))) return toast('❌ ખોટો PIN');
     isOwner=true; ownerPin=pin; closePin();
-    $('ownerBtn').textContent='🔓 માલિક ચાલુ'; $('ownerBtn').classList.add('on');
-    toast('✅ માલિક મોડ ચાલુ — હવે ટીક કરી શકશો');
+    $('ownerBtn').textContent='🔓 માલિક ચાલુ'; $('ownerBtn').classList.add('on'); $('setBtn').style.display='';
+    toast('✅ માલિક મોડ ચાલુ — Delete અને ⚙️ સ્ટાફ સેટિંગ ખુલ્યાં');
     $('pageList').style.display==='none' ? showTab('list') : renderList();
   } catch(e){ toast('❌ ' + e.message); }
 }
 
 /* excel */
 function exportExcel(){
-  const rows = visible().map(e => ({ 'તારીખ': dmy(fromIso(e.date)), 'સ્ટાફ': e.staff, 'પાર્ટી': e.party, 'Order ID': e.orderId,
-    'રકમ': e.amount, 'રીત': e.method, 'Status': e.status, 'નોંધ': e.note, 'સ્ક્રીનશોટ': e.photoUrl }));
+  const rows = visible().map(e => ({ 'તારીખ': dmy(fromIso(e.date)), 'સ્ટાફ': e.staff, 'પાર્ટી': e.party, 'પેમેન્ટ પાર્ટી': e.payer, 'Order ID': e.orderId,
+    'રકમ': e.amount, 'રીત': e.method, 'Status': e.status, 'ચેક કોણે': e.checkedBy, 'નોંધ': e.note, 'સ્ક્રીનશોટ': e.photoUrl }));
   if (!rows.length) return toast('કોઈ એન્ટ્રી નથી');
   const name = `Payments_${dmy(rFrom)}_to_${dmy(rTo)}`;
   try {
     if (!window.XLSX) throw 0;
     const ws = XLSX.utils.json_to_sheet(rows);
-    ws['!cols'] = [{wch:12},{wch:10},{wch:26},{wch:12},{wch:10},{wch:13},{wch:10},{wch:28},{wch:45}];
+    ws['!cols'] = [{wch:12},{wch:10},{wch:26},{wch:26},{wch:12},{wch:10},{wch:8},{wch:10},{wch:10},{wch:28},{wch:45}];
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Payments');
     XLSX.writeFile(wb, name + '.xlsx');
   } catch(e){
