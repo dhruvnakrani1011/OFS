@@ -201,8 +201,65 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
   .xl{margin-left:0}
 }
 </style>
+<style>
+/* ---- v4 additions ---- */
+.login{position:fixed;inset:0;z-index:80;background:linear-gradient(135deg,#1e3a8a,#6d28d9);display:flex;align-items:center;justify-content:center;padding:16px}
+.login.hide{display:none}
+.lbox{background:#fff;border-radius:22px;padding:28px 24px;width:360px;max-width:100%;box-shadow:0 30px 60px rgba(0,0,0,.3);text-align:center}
+.lbox .logo{margin:0 auto 12px;width:56px;height:56px;font-size:26px;border-radius:16px}
+.lbox h1{margin:0;font-size:22px}
+.lbox p{margin:4px 0 18px;color:var(--muted);font-size:13px}
+.lbox .in{text-align:center;font-size:20px;letter-spacing:4px}
+.lbox .save{margin-top:14px}
+.lerr{color:var(--red);font-weight:700;font-size:13px;min-height:18px;margin-top:10px}
+.rem{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:13px;color:var(--muted)}
+.role{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:#e0e7ff;color:#3730a3}
+.role.owner{background:#dcfce7;color:#166534}
+
+.pays-h{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}
+.pays-h b{font-size:15px}
+.pays-h span{font-size:14px;color:var(--muted)}
+.pays-h span b{color:var(--text);font-size:16px}
+.pay{border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff;transition:.15s;position:relative}
+.pay.act{border-color:var(--blue);box-shadow:0 0 0 4px #dbeafe}
+.pay-t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:2px}
+.pay-t .n{background:var(--blue);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px}
+.pay-t .x2{margin-left:auto;border:1px solid #fecaca;background:#fef2f2;color:var(--red);border-radius:9px;padding:5px 10px;font-weight:700;font-size:12px}
+.pay .actTag{font-size:11px;color:var(--blue);font-weight:700;margin-left:4px}
+.pay label.l{margin-top:10px}
+.shots{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.shot{position:relative;width:86px;height:112px;border-radius:10px;overflow:hidden;background:#e2e8f0;box-shadow:var(--sh)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.shot button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(220,38,38,.92);color:#fff;font-size:12px}
+.addShot{width:86px;height:112px;border:2px dashed #94a3b8;border-radius:10px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700;color:#475569;text-align:center;padding:6px}
+.addShot:hover{border-color:var(--blue);color:var(--blue)}
+.addShot big{font-size:24px}
+.pasteTip{font-size:12px;color:var(--muted);margin-top:8px}
+.addPay{width:100%;border:2px dashed var(--blue);background:var(--blue-l);color:var(--blue-d);border-radius:14px;padding:12px;font-weight:800;font-size:15px}
+.addPay:hover{background:#dbeafe}
+.thumbs{position:relative;width:46px;height:56px}
+.thumbs .cnt{position:absolute;right:-6px;bottom:-6px;background:#0f172a;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:1px 6px;border:2px solid #fff}
+.split{font-size:11px;font-weight:700;color:#0369a1;background:#e0f2fe;border-radius:6px;padding:1px 6px;margin-left:4px}
+.gal{display:flex;align-items:center;gap:10px}
+.gal button.nav{border:0;background:#f1f5f9;width:40px;height:40px;border-radius:50%;font-size:20px;flex:none}
+.galCount{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+.setRow{margin-bottom:14px}
+</style>
 </head>
 <body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login" id="login">
+  <div class="lbox">
+    <div class="logo">₹</div>
+    <h1>Payment Entry</h1>
+    <p>Enter your password to continue</p>
+    <input class="in" id="lPass" type="password" placeholder="••••" autocomplete="current-password">
+    <label class="rem"><input type="checkbox" id="lRem" checked> Keep me logged in on this device</label>
+    <button class="save" id="lBtn" onclick="doLogin()">🔓 Login</button>
+    <div class="lerr" id="lErr"></div>
+  </div>
+</div>
 
 <div class="wrap">
   <div class="top"><div class="top-in">
@@ -211,8 +268,8 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
       <button class="on" id="tabNew" onclick="showTab('new')">➕ New Entry</button>
       <button id="tabList" onclick="showTab('list')">📋 All Entries</button>
     </div>
-    <button class="ownerBtn" id="setBtn" onclick="openStaffSet()" style="display:none">⚙️ Staff</button>
-    <button class="ownerBtn" id="ownerBtn" onclick="ownerClick()">🔒 Owner</button>
+    <button class="ownerBtn" id="setBtn" onclick="openSettings()" style="display:none">⚙️ Settings</button>
+    <button class="ownerBtn" onclick="logout()"><span class="role" id="roleTag">Staff</span> Logout</button>
   </div></div>
 
   <!-- ============ NEW ENTRY ============ -->
@@ -230,36 +287,16 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
       <input class="in" id="fParty" list="partyList" placeholder="e.g. Shree Ganesh Textiles" autocomplete="off">
       <datalist id="partyList"></datalist>
 
-      <label class="l">Payment Party Name <span class="req">*</span> <button type="button" class="same" onclick="$('fPayer').value=$('fParty').value">= Same as party</button></label>
-      <input class="in" id="fPayer" list="partyList" placeholder="Name / account the payment came from" autocomplete="off">
-
       <div class="two">
         <div><label class="l">Order ID <span class="req">*</span></label>
           <input class="in" id="fOrder" placeholder="ORD-1045" autocomplete="off" style="text-transform:uppercase"></div>
-        <div><label class="l">Amount <span class="req">*</span></label>
-          <div class="rupee"><span>₹</span><input class="in" id="fAmount" inputmode="numeric" placeholder="25,000" autocomplete="off"></div></div>
-      </div>
-
-      <div class="two">
         <div><label class="l">Date</label>
           <button type="button" class="dateBtn" id="fDateBtn" onclick="pickEntryDate()"></button></div>
-        <div><label class="l">Payment Method</label><div class="mchips" id="mChips"></div></div>
       </div>
 
-      <label class="l">Payment Screenshot (copy-paste) <span class="req">*</span></label>
-      <div class="drop" id="drop" onclick="if(!photo)$('fFile').click()">
-        <div class="row" id="dropEmpty">
-          <div class="big">📋</div>
-          <div class="msg"><b>Paste screenshot here</b><br><span class="mini">or click here to choose an image</span></div>
-        </div>
-        <div class="row" id="dropFull" style="display:none">
-          <img id="prev" alt="">
-          <div class="msg"><b style="color:var(--green)">Screenshot added ✅</b><br><span class="mini">Wrong one? Paste again to replace it</span></div>
-          <button class="x" onclick="event.stopPropagation();clearPhoto()">✕</button>
-        </div>
-        <div class="tip">💻 <b>Computer:</b> copy the image → on this page → <kbd>Ctrl</kbd> + <kbd>V</kbd></div>
-      </div>
-      <input type="file" id="fFile" accept="image/*" style="display:none">
+      <div class="pays-h"><b>💳 Payments</b><span>Total: <b id="payTotal">₹0</b></span></div>
+      <div id="payList"></div>
+      <button type="button" class="addPay" onclick="addLine()">➕ Add another payment (other payment party)</button>
 
       <label class="l">Note (optional)</label>
       <input class="in" id="fNote" placeholder="e.g. Balance ₹5,000 next week" autocomplete="off">
@@ -272,16 +309,12 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
   <section id="pageList" style="display:none">
     <div class="card">
       <div class="qchips" id="rangeChips"></div>
-      <div class="rangeBar">
-        <button type="button" class="dateBtn" id="rangeBtn" onclick="pickRange()"></button>
-      </div>
-
+      <div class="rangeBar"><button type="button" class="dateBtn" id="rangeBtn" onclick="pickRange()"></button></div>
       <div class="stats">
         <div class="stat t"><small id="sTotalLbl">Total for selected dates</small><div id="sTotal">₹0</div></div>
-        <div class="stat"><small>Entries</small><div id="sCount">0</div></div>
+        <div class="stat"><small>Payments</small><div id="sCount">0</div></div>
         <div class="stat p"><small>⏳ Pending</small><div id="sPend">0</div></div>
       </div>
-
       <div class="toolbar">
         <div class="search"><span>🔍</span>
           <input class="in" id="pSearch" list="partyList" placeholder="Search party / payment party / Order ID…" autocomplete="off">
@@ -291,13 +324,14 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
           <button id="vParty" onclick="setView('party')">🏢 By Party</button>
         </div>
       </div>
-
       <div class="fil" id="filterRow"></div>
       <div id="listBody"><div class="empty"><span class="spin"></span>Loading…</div></div>
       <div class="foot">✅ Tick after verifying to mark Approved (recorded under the selected staff) · ✏️ = Edit · 🗑️ Delete is owner-only</div>
     </div>
   </section>
 </div>
+
+<input type="file" id="fileIn" accept="image/*" multiple style="display:none">
 
 <!-- calendar -->
 <div class="modal" id="calModal" onclick="if(event.target===this)closeCal()">
@@ -315,55 +349,65 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
   </div>
 </div>
 
-<!-- photo -->
-<div class="modal" id="imgModal" onclick="if(event.target===this)this.classList.remove('show')">
+<!-- photo gallery -->
+<div class="modal" id="imgModal" onclick="if(event.target===this)closeGal()">
   <div class="box">
-    <img class="bigImg" id="bigImg" alt="">
-    <div class="mbtns">
-      <a class="b" id="bigLink" target="_blank" rel="noopener">Open in Drive ↗</a>
-      <button class="b pri" onclick="$('imgModal').classList.remove('show')">Close</button>
+    <div class="gal">
+      <button class="nav" id="galPrev" onclick="galMove(-1)">‹</button>
+      <img class="bigImg" id="bigImg" alt="">
+      <button class="nav" id="galNext" onclick="galMove(1)">›</button>
     </div>
-  </div>
-</div>
-
-<!-- PIN -->
-<div class="modal" id="pinModal" onclick="if(event.target===this)closePin()">
-  <div class="box" style="width:320px">
-    <h2 style="margin:0 0 12px">🔒 Owner PIN</h2>
-    <input class="in" id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN">
-    <div class="mbtns"><button class="b" onclick="closePin()">Cancel</button><button class="b pri" onclick="submitPin()">Unlock</button></div>
+    <div class="galCount" id="galCount"></div>
+    <div class="mbtns">
+      <a class="b" id="bigLink" target="_blank" rel="noopener" style="display:none">Open in Drive ↗</a>
+      <button class="b pri" onclick="closeGal()">Close</button>
+    </div>
   </div>
 </div>
 
 <!-- edit -->
 <div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
-  <div class="box" style="width:520px">
-    <h2 style="margin:0 0 4px">✏️ Edit Entry</h2>
+  <div class="box" style="width:540px">
+    <h2 style="margin:0 0 4px">✏️ Edit Payment</h2>
     <div class="mini" id="eInfo"></div>
     <label class="l">Party Name *</label><input class="in" id="eParty" list="partyList" autocomplete="off">
     <label class="l">Payment Party Name * <button type="button" class="same" onclick="$('ePayer').value=$('eParty').value">= Same as party</button></label>
     <input class="in" id="ePayer" list="partyList" autocomplete="off">
     <div class="two">
       <div><label class="l">Order ID *</label><input class="in" id="eOrder" style="text-transform:uppercase" autocomplete="off"></div>
-      <div><label class="l">Amount *</label><div class="rupee"><span>₹</span><input class="in amtIn" id="eAmount" inputmode="numeric" autocomplete="off"></div></div>
+      <div><label class="l">Amount *</label><div class="rupee"><span>₹</span><input class="in amt" id="eAmount" inputmode="numeric" autocomplete="off"></div></div>
     </div>
     <div class="two">
       <div><label class="l">Date</label><button type="button" class="dateBtn" id="eDateBtn" onclick="pickEditDate()"></button></div>
       <div><label class="l">Payment Method</label><div class="mchips" id="eMChips"></div></div>
     </div>
+    <label class="l">Screenshots *</label>
+    <div class="shots" id="eShots"></div>
+    <div class="pasteTip">💻 Press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste more screenshots here</div>
     <label class="l">Note</label><input class="in" id="eNote" autocomplete="off">
     <div class="mbtns"><button class="b" onclick="closeEdit()">Cancel</button><button class="b ok" id="eSave" onclick="saveEdit()">✅ Save Changes</button></div>
   </div>
 </div>
 
-<!-- staff settings -->
-<div class="modal" id="staffModal" onclick="if(event.target===this)$('staffModal').classList.remove('show')">
-  <div class="box" style="width:400px">
-    <h2 style="margin:0 0 4px">⚙️ Staff Names</h2>
-    <div class="mini" style="margin-bottom:12px">Renaming also updates the name on past entries</div>
-    <div id="stList"></div>
-    <button class="b" onclick="stAdd()">➕ Add Staff</button>
-    <div class="mbtns"><button class="b" onclick="$('staffModal').classList.remove('show')">Cancel</button><button class="b ok" onclick="stSave()">✅ Save</button></div>
+<!-- settings (owner) -->
+<div class="modal" id="setModal" onclick="if(event.target===this)$('setModal').classList.remove('show')">
+  <div class="box" style="width:420px">
+    <h2 style="margin:0 0 12px">⚙️ Settings</h2>
+    <div class="setRow">
+      <label class="l" style="margin-top:0">Staff Names</label>
+      <div class="mini" style="margin-bottom:8px">Renaming also updates the name on past entries</div>
+      <div id="stList"></div>
+      <button class="b" onclick="stAdd()">➕ Add Staff</button>
+    </div>
+    <div class="setRow">
+      <label class="l">Staff Password <span class="mini">(all staff use this to log in)</span></label>
+      <input class="in" id="sPass" autocomplete="off">
+    </div>
+    <div class="setRow">
+      <label class="l">New Owner PIN <span class="mini">(leave blank to keep the current one)</span></label>
+      <input class="in" id="sPin" type="password" autocomplete="new-password" placeholder="••••">
+    </div>
+    <div class="mbtns"><button class="b" onclick="$('setModal').classList.remove('show')">Cancel</button><button class="b ok" id="sSave" onclick="saveSettings()">✅ Save</button></div>
   </div>
 </div>
 
@@ -371,7 +415,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 <div class="modal" id="askModal">
   <div class="box" style="width:360px">
     <h2 style="margin:0 0 8px">⚠️ Please Confirm</h2>
-    <div id="askText" style="line-height:1.5"></div>
+    <div id="askText" style="line-height:1.5;white-space:pre-line"></div>
     <div class="mbtns"><button class="b" id="askNo">No</button><button class="b ok" id="askYes">Yes</button></div>
   </div>
 </div>
@@ -379,11 +423,18 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 <div class="toast" id="toast"></div>
 
 <script>
+/* ===================================================================
+   👇 Paste your Apps Script /exec link here (only this one line)
+   =================================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyT73KSfyzOTQg4szajXvPbO9PFhiUWDUT6uGGD9ZJXeSJnVLPAT6HuAk4jdhtwDdI/exec';
+/* =================================================================== */
+
 let STAFF = ['Staff 1','Staff 2','Staff 3'];
 let METHODS = ['UPI','Cash','LLP'];
 let PARTIES = [];
-let staffIdx = 0, method = 'UPI', entryDate = new Date(), photo = null;
-let isOwner = false, ownerPin = '';
+let PW = '', ROLE = '', STAFF_PASS = '';
+let staffIdx = 0, entryDate = new Date();
+let lines = [], activeLine = 0;
 let entries = [], filter = 'all', rangeKey = 'week', view = 'date', rFrom, rTo;
 
 /* ---------- utils ---------- */
@@ -395,33 +446,33 @@ const fromIso = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y
 const today0 = () => { const t=new Date(); t.setHours(0,0,0,0); return t; };
 const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
 const same = (a,b) => a && b && iso(a)===iso(b);
+const num = v => Number(String(v||'').replace(/[^0-9.]/g,'')) || 0;
 const inr = n => '₹' + Number(n||0).toLocaleString('en-IN');
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GU_M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const GU_D = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const GU_WD = ['Mo','Tu','We','Th','Fr','Sa','Su'];
-const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+const store = {
+  get(k){ try{ return localStorage.getItem(k) || sessionStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v,keep){ try{ (keep===false?sessionStorage:localStorage).setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); sessionStorage.removeItem(k); }catch(e){} }
+};
 function toast(msg, ms){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'), ms||2600); }
 function dayLabel(d){ const t=today0(); return same(d,t)?'Today':same(d,addDays(t,-1))?'Yesterday':GU_D[d.getDay()]; }
-
-/* ===================================================================
-   👇 Paste your Apps Script /exec link here (only this one line)
-   =================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwIuvxHFFNGoeYnPC7AaKyRrnQavc8k9QWxcxz5ER54J-W1KgsPhnS8Q8mXcQRVu0KF/exec';
-/* =================================================================== */
+function fmtAmt(el){ const v=el.value.replace(/[^0-9]/g,''); el.value = v ? Number(v).toLocaleString('en-IN') : ''; }
+const thumbUrl = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w||200}`;
 
 async function api(fn, ...args){
   const url = API_URL.trim().replace(/\/u\/\d+\//, '/');
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) throw new Error('Set API_URL (/exec link) in index.html');
-  let res;
-  try {
-    res = await fetch(url, { method:'POST', redirect:'follow', body: JSON.stringify({ fn, args }) });
-  } catch(e) {
-    throw new Error('Could not reach the server — in Apps Script set Access to "Anyone" and deploy a New version');
-  }
-  let j;
+  let res, j;
+  try { res = await fetch(url, { method:'POST', redirect:'follow', body: JSON.stringify({ fn, args, auth: PW }) }); }
+  catch(e) { throw new Error('Could not reach the server — in Apps Script set Access to "Anyone" and deploy a New version'); }
   try { j = await res.json(); } catch(e) { throw new Error('Invalid server response — redeploy Apps Script (New version)'); }
-  if (!j.ok) throw new Error(j.error || 'Error');
+  if (!j.ok) {
+    if (String(j.error).indexOf('AUTH') === 0 && fn !== 'apiLogin') { logout('Password changed — please log in again'); }
+    throw new Error(String(j.error).replace(/^AUTH:\s*/, ''));
+  }
   return j.result;
 }
 function ask(text, yes){
@@ -487,64 +538,150 @@ function calClick(ms){
 function calQuickRange(k){ const [a,b]=rangeOf(k); closeCal(); cal.onDone(a,b,k); }
 function calApply(){ if (!(cal.a&&cal.b)) return; closeCal(); cal.onDone(cal.a,cal.b,''); }
 
+/* ---------- login ---------- */
+function applyConfig(c){
+  STAFF = c.staff; METHODS = c.methods; PARTIES = c.parties || []; ROLE = c.role;
+  if (c.staffPassword != null) STAFF_PASS = c.staffPassword;
+  staffIdx = Math.min(Math.max(0, staffIdx), STAFF.length-1);
+  lines.forEach(l => { if (METHODS.indexOf(l.method)<0) l.method = METHODS[0]; });
+  $('roleTag').textContent = ROLE==='owner' ? 'Owner' : 'Staff';
+  $('roleTag').classList.toggle('owner', ROLE==='owner');
+  $('setBtn').style.display = ROLE==='owner' ? '' : 'none';
+  renderStaff(); renderLines(); renderParties();
+}
+async function doLogin(){
+  const pw = $('lPass').value.trim();
+  if (!pw) return;
+  $('lBtn').disabled = true; $('lErr').textContent = ''; $('lBtn').innerHTML = '<span class="spin"></span>Checking…';
+  PW = pw;
+  try {
+    const c = await api('apiLogin');
+    store.set('pe_pw', pw, $('lRem').checked);
+    applyConfig(c); $('login').classList.add('hide'); $('lPass').value = '';
+    toast(ROLE==='owner' ? '✅ Logged in as Owner' : '✅ Logged in');
+    if ($('pageList').style.display !== 'none') loadList();
+  } catch(e){ PW = ''; $('lErr').textContent = '❌ ' + e.message; }
+  $('lBtn').disabled = false; $('lBtn').textContent = '🔓 Login';
+}
+$('lPass').addEventListener('keydown', e => { if (e.key==='Enter') doLogin(); });
+function logout(msg){
+  PW = ''; ROLE = ''; store.del('pe_pw');
+  $('login').classList.remove('hide'); $('lErr').textContent = typeof msg === 'string' ? msg : '';
+  setTimeout(()=>$('lPass').focus(), 50);
+}
+
 /* ---------- entry form ---------- */
 function renderStaff(){
   $('staffRow').innerHTML = STAFF.map((s,i)=>
     `<button class="staff ${i===staffIdx?'on':''}" onclick="pickStaff(${i})"><span class="dot c${i%5}">${i+1}</span>${esc(s)}</button>`).join('');
-  $('asStaff').textContent = '· as ' + STAFF[staffIdx] + '';
+  $('asStaff').textContent = '· as ' + (STAFF[staffIdx]||'');
 }
 function pickStaff(i){ staffIdx=i; store.set('pe_staff', String(i)); renderStaff(); }
-function renderMethods(){
-  $('mChips').innerHTML = METHODS.map(m=>`<button type="button" class="mchip ${m===method?'on':''}" onclick="method='${esc(m)}';renderMethods()">${esc(m)}</button>`).join('');
-}
 function renderEntryDate(){
   $('fDateBtn').innerHTML = `<span class="ic">📅</span><span><b>${dmy(entryDate)}</b><small>${dayLabel(entryDate)}</small></span><span class="chev">▾</span>`;
 }
 function pickEntryDate(){ openCal({ mode:'single', a:entryDate, onDone:d=>{ entryDate=d; renderEntryDate(); } }); }
 function renderParties(){ $('partyList').innerHTML = PARTIES.map(p=>`<option value="${esc(p)}">`).join(''); }
-
-/* photo paste / pick */
-document.addEventListener('paste', e => {
-  if ($('pageNew').style.display === 'none') return;
-  const items = (e.clipboardData && e.clipboardData.items) || [];
-  for (const it of items) if (it.type && it.type.indexOf('image')===0) { e.preventDefault(); loadImage(it.getAsFile()); return; }
-});
-$('fFile').addEventListener('change', e => { if (e.target.files[0]) loadImage(e.target.files[0]); e.target.value=''; });
-function loadImage(file){
-  const img = new Image(), url = URL.createObjectURL(file);
-  img.onload = () => {
-    const sc = Math.min(1, 1400/Math.max(img.width, img.height)), c = document.createElement('canvas');
-    c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
-    const ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
-    const du = c.toDataURL('image/jpeg', 0.82);
-    photo = { mime:'image/jpeg', data: du.split(',')[1] };
-    $('prev').src = du; $('dropEmpty').style.display='none'; $('dropFull').style.display='flex'; $('drop').classList.add('has');
-    URL.revokeObjectURL(url); toast('📋 Screenshot added');
-  };
-  img.onerror = () => toast('❌ Could not read the image');
-  img.src = url;
-}
-function clearPhoto(){ photo=null; $('dropEmpty').style.display='flex'; $('dropFull').style.display='none'; $('drop').classList.remove('has'); }
-
 function addParties(...ps){ ps.forEach(p=>{ if (p && !PARTIES.some(x=>x.toLowerCase()===p.toLowerCase())) PARTIES.unshift(p); }); renderParties(); }
-document.querySelectorAll('#eAmount').forEach(el=>el.addEventListener('input', e => { const v=e.target.value.replace(/[^0-9]/g,''); e.target.value = v ? Number(v).toLocaleString('en-IN') : ''; }));
-$('fAmount').addEventListener('input', e => { const v=e.target.value.replace(/[^0-9]/g,''); e.target.value = v ? Number(v).toLocaleString('en-IN') : ''; });
 
+/* payment lines */
+const newLine = () => ({ payer:'', amount:'', method: METHODS[0], photos:[] });
+function addLine(){ lines.push(newLine()); activeLine = lines.length-1; renderLines(); setTimeout(()=>{ const el=document.querySelector(`#pay${activeLine} input`); el && el.focus(); }, 30); }
+function removeLine(i){ lines.splice(i,1); if (!lines.length) lines.push(newLine()); activeLine = Math.min(activeLine, lines.length-1); renderLines(); }
+function setActive(i){
+  if (activeLine===i) return; activeLine=i;
+  document.querySelectorAll('.pay').forEach((el,k)=>el.classList.toggle('act', k===i));
+  document.querySelectorAll('.pay .actTag').forEach((el,k)=>el.style.display = k===i ? '' : 'none');
+}
+function lineTotal(){ $('payTotal').textContent = inr(lines.reduce((s,l)=>s+num(l.amount),0)); }
+function renderLines(){
+  $('payList').innerHTML = lines.map((l,i)=>`
+  <div class="pay ${i===activeLine?'act':''}" id="pay${i}" onclick="setActive(${i})">
+    <div class="pay-t"><span class="n">Payment ${i+1}</span><span class="actTag" style="${i===activeLine?'':'display:none'}">● Ctrl+V pastes here</span>
+      ${lines.length>1?`<button type="button" class="x2" onclick="event.stopPropagation();removeLine(${i})">✕ Remove</button>`:''}</div>
+    <label class="l">Payment Party Name <span class="req">*</span> <button type="button" class="same" onclick="sameAsParty(${i})">= Same as party</button></label>
+    <input class="in" list="partyList" placeholder="Name / account the payment came from" autocomplete="off" value="${esc(l.payer)}" oninput="lines[${i}].payer=this.value" onfocus="setActive(${i})">
+    <div class="two">
+      <div><label class="l">Amount <span class="req">*</span></label>
+        <div class="rupee"><span>₹</span><input class="in" inputmode="numeric" placeholder="25,000" autocomplete="off" value="${esc(l.amount)}" oninput="fmtAmt(this);lines[${i}].amount=this.value;lineTotal()" onfocus="setActive(${i})"></div></div>
+      <div><label class="l">Payment Method</label><div class="mchips">${METHODS.map(m=>`<button type="button" class="mchip ${m===l.method?'on':''}" onclick="lines[${i}].method='${esc(m)}';renderLines()">${esc(m)}</button>`).join('')}</div></div>
+    </div>
+    <label class="l">Screenshots <span class="req">*</span> <span class="mini">(you can add more than one)</span></label>
+    <div class="shots">
+      ${l.photos.map((p,k)=>`<div class="shot"><img src="${p.url}" onclick="event.stopPropagation();openGal(lines[${i}].photos.map(x=>x.url),${k})"><button type="button" onclick="event.stopPropagation();lines[${i}].photos.splice(${k},1);renderLines()">✕</button></div>`).join('')}
+      <button type="button" class="addShot" onclick="pickFiles(${i})"><big>＋</big>Paste (Ctrl+V)<br>or upload</button>
+    </div>
+  </div>`).join('');
+  lineTotal();
+}
+function sameAsParty(i){ lines[i].payer = $('fParty').value.trim(); renderLines(); }
+
+/* images: paste / upload */
+let fileTarget = null;   // {kind:'line', i} | {kind:'edit'}
+function pickFiles(i){ fileTarget = { kind:'line', i }; setActive(i); $('fileIn').click(); }
+function pickEditFiles(){ fileTarget = { kind:'edit' }; $('fileIn').click(); }
+$('fileIn').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value='';
+  for (const f of files) await addImage(f, fileTarget);
+});
+document.addEventListener('paste', async e => {
+  if (!ROLE) return;
+  const items = [...((e.clipboardData && e.clipboardData.items) || [])].filter(it => it.type && it.type.indexOf('image')===0);
+  if (!items.length) return;
+  let target = null;
+  if ($('editModal').classList.contains('show')) target = { kind:'edit' };
+  else if ($('pageNew').style.display !== 'none') target = { kind:'line', i: activeLine };
+  if (!target) return;
+  e.preventDefault();
+  for (const it of items) await addImage(it.getAsFile(), target);
+});
+function compress(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const sc = Math.min(1, 1400/Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+      const ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      const du = c.toDataURL('image/jpeg', 0.82);
+      res({ mime:'image/jpeg', data: du.split(',')[1], url: du });
+    };
+    img.onerror = () => rej(new Error('Could not read the image'));
+    img.src = url;
+  });
+}
+async function addImage(file, target){
+  if (!file || !target) return;
+  try {
+    const p = await compress(file);
+    if (target.kind==='edit') { edit.newPhotos.push(p); renderEditShots(); }
+    else { (lines[target.i] || lines[activeLine]).photos.push(p); renderLines(); }
+    toast('📋 Screenshot added');
+  } catch(e){ toast('❌ ' + e.message); }
+}
+
+/* save */
 async function save(force){
-  const d = { staff: STAFF[staffIdx], party: $('fParty').value.trim(), payer: $('fPayer').value.trim(), orderId: $('fOrder').value.trim().toUpperCase(),
-    amount: $('fAmount').value.replace(/[^0-9.]/g,''), date: iso(entryDate), method, note: $('fNote').value.trim(), photo, force: !!force };
-  if (!d.party)   { $('fParty').focus();  return toast('Enter the party name'); }
-  if (!d.payer)   { $('fPayer').focus();  return toast('Enter the payment party name'); }
-  if (!d.orderId) { $('fOrder').focus();  return toast('Enter the Order ID'); }
-  if (!(Number(d.amount)>0)) { $('fAmount').focus(); return toast('Enter the amount'); }
-  if (!photo) return toast('📋 Paste the screenshot');
+  const d = { staff: STAFF[staffIdx], party: $('fParty').value.trim(), orderId: $('fOrder').value.trim().toUpperCase(),
+    date: iso(entryDate), note: $('fNote').value.trim(), force: !!force,
+    lines: lines.map(l => ({ payer: l.payer.trim(), amount: num(l.amount), method: l.method, photos: l.photos.map(p=>({mime:p.mime,data:p.data})) })) };
+  if (!d.party)   { $('fParty').focus(); return toast('Enter the party name'); }
+  if (!d.orderId) { $('fOrder').focus(); return toast('Enter the Order ID'); }
+  for (let i=0;i<d.lines.length;i++){
+    const l = d.lines[i]; setActive(i);
+    if (!l.payer)        return toast(`Payment ${i+1}: enter the payment party name`);
+    if (!(l.amount>0))   return toast(`Payment ${i+1}: enter the amount`);
+    if (!l.photos.length) return toast(`Payment ${i+1}: paste a screenshot`);
+  }
   const b = $('saveBtn'); b.disabled=true; b.innerHTML='<span class="spin"></span>Saving…';
   try {
     const r = await api('apiAdd', d);
     if (r.duplicate) { b.disabled=false; b.textContent='✅ Save'; if (await ask(r.error + '\n\nSave anyway?')) return save(true); return; }
-    addParties(d.party, d.payer);
-    $('fParty').value=''; $('fPayer').value=''; $('fOrder').value=''; $('fAmount').value=''; $('fNote').value=''; clearPhoto();
-    toast('✅ Saved — ' + d.party + ' · ' + inr(d.amount), 3200);
+    addParties(d.party, ...d.lines.map(l=>l.payer));
+    const total = d.lines.reduce((s,l)=>s+l.amount,0);
+    $('fParty').value=''; $('fOrder').value=''; $('fNote').value='';
+    lines = [newLine()]; activeLine = 0; renderLines();
+    toast(`✅ Saved — ${d.party} · ${inr(total)}` + (d.lines.length>1?` (${d.lines.length} payments)`:''), 3200);
     $('fParty').focus();
   } catch(e){ toast('❌ ' + e.message, 5000); }
   b.disabled=false; b.textContent='✅ Save';
@@ -570,18 +707,17 @@ function setRange(k){ const [a,b]=rangeOf(k); applyRange(a,b,k); }
 function applyRange(a,b,k){ rFrom=a; rTo=b; rangeKey=k||''; renderRange(); loadList(); }
 function pickRange(){ openCal({ mode:'range', a:rFrom, b:rTo, onDone:applyRange }); }
 
+
 async function loadList(){
   $('listBody').innerHTML = '<div class="empty"><span class="spin"></span>Loading…</div>';
   try { entries = await api('apiList', iso(rFrom), iso(rTo)); renderList(); }
   catch(e){ $('listBody').innerHTML = `<div class="empty">❌ ${esc(e.message)}<br><br><button class="b" onclick="loadList()">🔄 Try again</button></div>`; }
 }
-
 function setView(v){ view=v; $('vDate').classList.toggle('on',v==='date'); $('vParty').classList.toggle('on',v==='party'); renderList(); }
 function setFilter(k){ filter=k; renderList(); }
 function clearSearch(){ $('pSearch').value=''; renderList(); }
 $('pSearch').addEventListener('input', renderList);
 function filterParty(p){ $('pSearch').value=p; setView('date'); window.scrollTo({top:0,behavior:'smooth'}); }
-
 function base(){ const q=$('pSearch').value.trim().toLowerCase(); return q ? entries.filter(e=>e.party.toLowerCase().includes(q) || e.payer.toLowerCase().includes(q) || e.orderId.toLowerCase().includes(q)) : entries; }
 function visible(){ return base().filter(e => filter==='all' ? true : filter==='pending' ? e.status!=='Approved' : e.staff===filter); }
 
@@ -593,35 +729,37 @@ function renderList(){
   $('sTotal').textContent = inr(all.reduce((s,e)=>s+e.amount,0));
   $('sCount').textContent = all.length;
   $('sPend').innerHTML = pend.length + (pend.length?` <small>${inr(pend.reduce((s,e)=>s+e.amount,0))}</small>`:'');
-
   const f = [['all','All',''],['pending','⏳ Pending only','pend']].concat(STAFF.map(s=>[s,s,'']));
-  $('filterRow').innerHTML = f.map(([k,l,c])=>`<button class="pill ${c} ${filter===k?'on':''}" onclick="setFilter('${esc(k)}')">${esc(l)}</button>`).join('')
+  $('filterRow').innerHTML = f.map(([k,l,c])=>`<button class="pill ${c} ${filter===k?'on':''}" data-k="${esc(k)}" onclick="setFilter(this.dataset.k)">${esc(l)}</button>`).join('')
     + `<button class="xl" onclick="exportExcel()">⬇️ Excel (these dates)</button>`;
-
   const rows = visible();
   if (!rows.length) { $('listBody').innerHTML = '<div class="empty">📭 No entries</div>'; return; }
   view==='party' ? renderPartyView(rows) : renderDateView(rows);
 }
 
 function renderDateView(rows){
+  const gCount = {}; entries.forEach(e => gCount[e.group] = (gCount[e.group]||0)+1);
   const groups = {};
   rows.forEach(e => (groups[e.date] = groups[e.date] || []).push(e));
   let h = `<div class="ent head" style="color:var(--muted);font-size:12px;font-weight:600;border:0;padding-bottom:0">
     <div>By</div><div>Party</div><div>Order ID</div><div style="text-align:right">Amount</div><div>Photo</div><div>Check</div><div></div></div>`;
   Object.keys(groups).sort().reverse().forEach(d => {
-    const g = groups[d], dt = fromIso(d), lbl = dayLabel(dt);
-    h += `<div class="day"><div>📅 ${lbl} · ${dmy(dt)}</div><span>${g.length} entries · Total <b>${inr(g.reduce((s,e)=>s+e.amount,0))}</b></span></div>`;
+    const g = groups[d], dt = fromIso(d);
+    h += `<div class="day"><div>📅 ${dayLabel(dt)} · ${dmy(dt)}</div><span>${g.length} payments · Total <b>${inr(g.reduce((s,e)=>s+e.amount,0))}</b></span></div>`;
     g.forEach(e => {
-      const si = Math.max(0, STAFF.indexOf(e.staff)), ok = e.status==='Approved';
+      const si = Math.max(0, STAFF.indexOf(e.staff)), ok = e.status==='Approved', n = e.fileIds.length;
+      const split = gCount[e.group] > 1 ? `<span class="split">🔗 split ×${gCount[e.group]}</span>` : '';
       h += `<div class="ent">
-        <div class="c-who"><span class="tag c${si%5}">S${si+1}</span></div>
-        <div class="c-pn"><span class="pn" data-p="${esc(e.party)}" onclick="filterParty(this.dataset.p)">${esc(e.party)}</span>${e.payer && e.payer.toLowerCase()!==e.party.toLowerCase()?`<div class="payer">💳 ${esc(e.payer)}</div>`:''}${e.note?`<div class="mini">📝 ${esc(e.note)}</div>`:''}</div>
+        <div class="c-who"><span class="tag c${si%5}" title="${esc(e.staff)}">S${si+1}</span></div>
+        <div class="c-pn"><span class="pn" data-p="${esc(e.party)}" onclick="filterParty(this.dataset.p)">${esc(e.party)}</span>${split}
+          ${e.payer && e.payer.toLowerCase()!==e.party.toLowerCase()?`<div class="payer">💳 ${esc(e.payer)}</div>`:''}
+          ${e.note?`<div class="mini">📝 ${esc(e.note)}</div>`:''}</div>
         <div class="c-oid">${esc(e.orderId)} <span class="mini">· ${esc(e.method)}</span></div>
         <div class="c-amt amt">${inr(e.amount)}</div>
-        <div class="c-ph">${e.fileId?`<img class="thumb" loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(e.fileId)}&sz=w200" onerror="photoFallback(this,'${esc(e.fileId)}')" onclick="openImg('${esc(e.fileId)}','${esc(e.photoUrl)}',this)">`:''}</div>
+        <div class="c-ph">${n?`<div class="thumbs"><img class="thumb" loading="lazy" src="${thumbUrl(e.fileIds[0])}" onerror="photoFallback(this,'${esc(e.fileIds[0])}')" onclick="openEntryGal('${esc(e.id)}')">${n>1?`<span class="cnt">${n}</span>`:''}</div>`:''}</div>
         <div class="c-ck"><label class="chk"><input type="checkbox" ${ok?'checked':''} onchange="toggle('${esc(e.id)}',this)">
           <span class="st ${ok?'a':'p'}">${ok?'✓ Approved':'Pending'}</span></label>${ok&&e.checkedBy?`<div class="mini">✔ ${esc(e.checkedBy)}</div>`:''}</div>
-        <div class="c-act"><button class="ib" title="Edit" onclick="openEdit('${esc(e.id)}')">✏️</button>${isOwner?`<button class="ib del" title="Delete" onclick="delEntry('${esc(e.id)}')">🗑️</button>`:''}</div>
+        <div class="c-act"><button class="ib" title="Edit" onclick="openEdit('${esc(e.id)}')">✏️</button>${ROLE==='owner'?`<button class="ib del" title="Delete" onclick="delEntry('${esc(e.id)}')">🗑️</button>`:''}</div>
       </div>`;
     });
   });
@@ -635,33 +773,45 @@ function renderPartyView(rows){
     const p = m[k] = m[k] || { name:e.party, n:0, total:0, pend:0, last:'' };
     p.n++; p.total += e.amount; if (e.status!=='Approved') p.pend += e.amount; if (e.date>p.last) p.last=e.date;
   });
-  const list = Object.values(m).sort((a,b)=>b.total-a.total);
-  let h = `<div class="pt h"><div>Party</div><div class="r hm">Entries</div><div class="r">Total</div><div class="r hm">Pending</div><div class="r hm">Last Payment</div></div>`;
-  list.forEach(p => {
+  let h = `<div class="pt h"><div>Party</div><div class="r hm">Payments</div><div class="r">Total</div><div class="r hm">Pending</div><div class="r hm">Last Payment</div></div>`;
+  Object.values(m).sort((a,b)=>b.total-a.total).forEach(p => {
     h += `<div class="pt" data-p="${esc(p.name)}" onclick="filterParty(this.dataset.p)">
-      <div><b>🏢 ${esc(p.name)}</b><div class="mini">${p.n} entries · last ${dmy(fromIso(p.last))}${p.pend?` · <span style="color:var(--amber)">Pending ${inr(p.pend)}</span>`:''}</div></div>
-      <div class="r hm">${p.n}</div>
-      <div class="r amt">${inr(p.total)}</div>
+      <div><b>🏢 ${esc(p.name)}</b><div class="mini">${p.n} payments · last ${dmy(fromIso(p.last))}${p.pend?` · <span style="color:var(--amber)">Pending ${inr(p.pend)}</span>`:''}</div></div>
+      <div class="r hm">${p.n}</div><div class="r amt">${inr(p.total)}</div>
       <div class="r hm" style="color:${p.pend?'var(--amber)':'var(--muted)'};font-weight:700">${p.pend?inr(p.pend):'—'}</div>
       <div class="r hm mini">${dmy(fromIso(p.last))}</div></div>`;
   });
   $('listBody').innerHTML = h + `<div class="mini" style="margin-top:8px">👉 Click a party to see all its entries</div>`;
 }
 
-/* photos */
+/* photos + gallery */
 const photoCache = {};
 async function photoFallback(img, id){
   img.onerror = null;
   try { if (!photoCache[id]) photoCache[id] = await api('apiPhoto', id); img.src = photoCache[id]; } catch(e){}
 }
-function openImg(id, url, thumb){
-  const big = $('bigImg');
-  big.onerror = () => { big.onerror=null; big.src = thumb.src; };
-  big.src = photoCache[id] || `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
-  $('bigLink').href = url; $('imgModal').classList.add('show');
+let gal = { urls:[], i:0, ids:null };
+function openGal(urls, i, ids){
+  gal = { urls, i: i||0, ids: ids||null };
+  showGal(); $('imgModal').classList.add('show');
 }
+function openEntryGal(id){
+  const e = entries.find(x=>x.id===id); if (!e) return;
+  openGal(e.fileIds.map(f => photoCache[f] || thumbUrl(f,1600)), 0, e.fileIds);
+}
+function showGal(){
+  const big = $('bigImg'), id = gal.ids && gal.ids[gal.i];
+  big.onerror = id ? () => { big.onerror=null; photoFallback(big, id); } : null;
+  big.src = gal.urls[gal.i];
+  $('galCount').textContent = gal.urls.length>1 ? `${gal.i+1} / ${gal.urls.length}` : '';
+  $('galPrev').style.visibility = $('galNext').style.visibility = gal.urls.length>1 ? 'visible' : 'hidden';
+  $('bigLink').style.display = id ? '' : 'none';
+  if (id) $('bigLink').href = 'https://drive.google.com/file/d/' + id + '/view';
+}
+function galMove(n){ gal.i = (gal.i + n + gal.urls.length) % gal.urls.length; showGal(); }
+function closeGal(){ $('imgModal').classList.remove('show'); }
 
-/* approve */
+/* approve (any logged-in user) */
 async function toggle(id, cb){
   const e = entries.find(x=>x.id===id); if (!e) return;
   const by = STAFF[staffIdx], prev = [e.status, e.checkedBy];
@@ -671,87 +821,87 @@ async function toggle(id, cb){
 }
 
 /* edit */
-let editId = null, eMethod = 'UPI', eDate = new Date();
-function renderEMethods(){ $('eMChips').innerHTML = METHODS.map(m=>`<button type="button" class="mchip ${m===eMethod?'on':''}" onclick="eMethod='${esc(m)}';renderEMethods()">${esc(m)}</button>`).join(''); }
-function renderEDate(){ $('eDateBtn').innerHTML = `<span class="ic">📅</span><span><b>${dmy(eDate)}</b><small>${dayLabel(eDate)}</small></span><span class="chev">▾</span>`; }
-function pickEditDate(){ openCal({ mode:'single', a:eDate, onDone:d=>{ eDate=d; renderEDate(); } }); }
+let edit = { id:null, method:'UPI', date:new Date(), keep:[], newPhotos:[] };
+function renderEMethods(){ $('eMChips').innerHTML = METHODS.map(m=>`<button type="button" class="mchip ${m===edit.method?'on':''}" onclick="edit.method='${esc(m)}';renderEMethods()">${esc(m)}</button>`).join(''); }
+function renderEDate(){ $('eDateBtn').innerHTML = `<span class="ic">📅</span><span><b>${dmy(edit.date)}</b><small>${dayLabel(edit.date)}</small></span><span class="chev">▾</span>`; }
+function pickEditDate(){ openCal({ mode:'single', a:edit.date, onDone:d=>{ edit.date=d; renderEDate(); } }); }
+function renderEditShots(){
+  const urls = edit.keep.map(f => photoCache[f] || thumbUrl(f,400)).concat(edit.newPhotos.map(p=>p.url));
+  $('eShots').innerHTML =
+    edit.keep.map((f,k)=>`<div class="shot"><img src="${photoCache[f]||thumbUrl(f,300)}" onerror="photoFallback(this,'${esc(f)}')" onclick="openGal(editUrls(),${k})"><button type="button" onclick="edit.keep.splice(${k},1);renderEditShots()">✕</button></div>`).join('') +
+    edit.newPhotos.map((p,k)=>`<div class="shot"><img src="${p.url}" onclick="openGal(editUrls(),${edit.keep.length+k})"><button type="button" onclick="edit.newPhotos.splice(${k},1);renderEditShots()">✕</button></div>`).join('') +
+    `<button type="button" class="addShot" onclick="pickEditFiles()"><big>＋</big>Paste (Ctrl+V)<br>or upload</button>`;
+}
+function editUrls(){ return edit.keep.map(f => photoCache[f] || thumbUrl(f,1600)).concat(edit.newPhotos.map(p=>p.url)); }
 function openEdit(id){
   const e = entries.find(x=>x.id===id); if (!e) return;
-  editId = id; eMethod = e.method; eDate = fromIso(e.date);
+  edit = { id, method: e.method, date: fromIso(e.date), keep: e.fileIds.slice(), newPhotos: [] };
   $('eParty').value = e.party; $('ePayer').value = e.payer; $('eOrder').value = e.orderId;
   $('eAmount').value = Number(e.amount).toLocaleString('en-IN'); $('eNote').value = e.note;
   $('eInfo').textContent = 'Entered by: ' + e.staff + ' · ' + e.created + (e.edited ? ' · Last edited: ' + e.edited : '');
-  renderEMethods(); renderEDate(); $('editModal').classList.add('show');
+  renderEMethods(); renderEDate(); renderEditShots(); $('editModal').classList.add('show');
 }
-function closeEdit(){ $('editModal').classList.remove('show'); editId=null; }
+function closeEdit(){ $('editModal').classList.remove('show'); edit.id=null; }
+$('eAmount').addEventListener('input', e => fmtAmt(e.target));
 async function saveEdit(force){
   const d = { party:$('eParty').value.trim(), payer:$('ePayer').value.trim(), orderId:$('eOrder').value.trim().toUpperCase(),
-    amount:$('eAmount').value.replace(/[^0-9.]/g,''), date: iso(eDate), method: eMethod, note:$('eNote').value.trim(),
-    by: STAFF[staffIdx], force: !!force };
-  if (!d.party || !d.payer || !d.orderId || !(Number(d.amount)>0)) return toast('Fill in all * fields');
-  const b = $('eSave'); b.disabled = true;
+    amount: num($('eAmount').value), date: iso(edit.date), method: edit.method, note:$('eNote').value.trim(),
+    keepFileIds: edit.keep, newPhotos: edit.newPhotos.map(p=>({mime:p.mime,data:p.data})), by: STAFF[staffIdx], force: !!force };
+  if (!d.party || !d.payer || !d.orderId || !(d.amount>0)) return toast('Fill in all * fields');
+  if (!d.keepFileIds.length && !d.newPhotos.length) return toast('At least one screenshot is required');
+  const b = $('eSave'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Saving…';
   try {
-    const r = await api('apiUpdate', editId, d);
-    b.disabled = false;
+    const r = await api('apiUpdate', edit.id, d);
+    b.disabled = false; b.textContent = '✅ Save Changes';
     if (r.duplicate) { if (await ask(r.error + '\n\nSave anyway?')) return saveEdit(true); return; }
     addParties(d.party, d.payer); closeEdit(); toast('✅ Changes saved'); loadList();
-  } catch(e){ b.disabled = false; toast('❌ ' + e.message, 5000); }
+  } catch(e){ b.disabled = false; b.textContent = '✅ Save Changes'; toast('❌ ' + e.message, 5000); }
 }
 
-/* delete (owner only) */
+/* delete (owner) */
 async function delEntry(id){
-  const e = entries.find(x=>x.id===id); if (!e || !isOwner) return;
-  if (!(await ask(`${e.party} · ${e.orderId} · ${inr(e.amount)}\n\nPermanently delete this entry?`, '🗑️ Yes, Delete'))) return;
-  try { await api('apiDelete', id, ownerPin); entries = entries.filter(x=>x.id!==id); renderList(); toast('🗑️ Deleted'); }
+  const e = entries.find(x=>x.id===id); if (!e || ROLE!=='owner') return;
+  if (!(await ask(`${e.party} · ${e.orderId} · ${inr(e.amount)}\n\nPermanently delete this payment?`, '🗑️ Yes, Delete'))) return;
+  try { await api('apiDelete', id); entries = entries.filter(x=>x.id!==id); renderList(); toast('🗑️ Deleted'); }
   catch(err){ toast('❌ ' + err.message, 4000); }
 }
 
-/* staff names (owner) */
+/* settings (owner) */
 let stDraft = [];
-function openStaffSet(){ stDraft = STAFF.slice(); stRender(); $('staffModal').classList.add('show'); }
+async function openSettings(){
+  stDraft = STAFF.slice(); stRender(); $('sPass').value = STAFF_PASS; $('sPin').value = '';
+  $('setModal').classList.add('show');
+}
 function stRender(){
   $('stList').innerHTML = stDraft.map((n,i)=>`<div class="stRow"><span class="dot c${i%5}">${i+1}</span>
     <input class="in" value="${esc(n)}" oninput="stDraft[${i}]=this.value">
     ${stDraft.length>1?`<button class="ib del" onclick="stDraft.splice(${i},1);stRender()">✕</button>`:''}</div>`).join('');
 }
 function stAdd(){ if (stDraft.length>=8) return toast('Maximum 8 staff'); stDraft.push('Staff ' + (stDraft.length+1)); stRender(); }
-async function stSave(){
+async function saveSettings(){
+  const pin = $('sPin').value.trim(), b = $('sSave');
+  b.disabled = true; b.innerHTML = '<span class="spin"></span>Saving…';
   try {
-    STAFF = await api('apiSaveStaff', stDraft, ownerPin);
-    staffIdx = Math.min(staffIdx, STAFF.length-1); renderStaff();
-    $('staffModal').classList.remove('show'); toast('✅ Staff names saved');
+    await api('apiSaveSettings', { staff: stDraft, staffPassword: $('sPass').value.trim(), ownerPin: pin });
+    if (pin) { PW = pin; store.set('pe_pw', pin, !!store.get('pe_pw')); }
+    applyConfig(await api('apiConfig'));          // reload from server to confirm it was saved
+    $('setModal').classList.remove('show'); toast('✅ Settings saved');
     if ($('pageList').style.display!=='none') loadList();
-  } catch(e){ toast('❌ ' + e.message, 4000); }
-}
-
-/* owner */
-function ownerClick(){
-  if (isOwner){ isOwner=false; ownerPin=''; $('setBtn').style.display='none'; $('ownerBtn').textContent='🔒 Owner'; $('ownerBtn').classList.remove('on'); renderList(); return; }
-  $('pinInput').value=''; $('pinModal').classList.add('show'); setTimeout(()=>$('pinInput').focus(),50);
-}
-function closePin(){ $('pinModal').classList.remove('show'); }
-$('pinInput').addEventListener('keydown', e => { if (e.key==='Enter') submitPin(); });
-async function submitPin(){
-  const pin = $('pinInput').value;
-  try {
-    if (!(await api('apiCheckPin', pin))) return toast('❌ Wrong PIN');
-    isOwner=true; ownerPin=pin; closePin();
-    $('ownerBtn').textContent='🔓 Owner On'; $('ownerBtn').classList.add('on'); $('setBtn').style.display='';
-    toast('✅ Owner mode on — Delete and ⚙️ Staff settings unlocked');
-    $('pageList').style.display==='none' ? showTab('list') : renderList();
-  } catch(e){ toast('❌ ' + e.message); }
+  } catch(e){ toast('❌ ' + e.message, 5000); }
+  b.disabled = false; b.textContent = '✅ Save';
 }
 
 /* excel */
 function exportExcel(){
-  const rows = visible().map(e => ({ 'Date': dmy(fromIso(e.date)), 'Staff': e.staff, 'Party': e.party, 'Payment Party': e.payer, 'Order ID': e.orderId,
-    'Amount': e.amount, 'Method': e.method, 'Status': e.status, 'Checked By': e.checkedBy, 'Note': e.note, 'Screenshot': e.photoUrl }));
+  const rows = visible().map(e => ({ 'Date': dmy(fromIso(e.date)), 'Staff': e.staff, 'Party': e.party, 'Payment Party': e.payer,
+    'Order ID': e.orderId, 'Amount': e.amount, 'Method': e.method, 'Status': e.status, 'Checked By': e.checkedBy, 'Note': e.note,
+    'Screenshots': e.fileIds.map(f=>'https://drive.google.com/file/d/'+f+'/view').join('\n') }));
   if (!rows.length) return toast('No entries');
   const name = `Payments_${dmy(rFrom)}_to_${dmy(rTo)}`;
   try {
     if (!window.XLSX) throw 0;
     const ws = XLSX.utils.json_to_sheet(rows);
-    ws['!cols'] = [{wch:12},{wch:10},{wch:26},{wch:26},{wch:12},{wch:10},{wch:8},{wch:10},{wch:10},{wch:28},{wch:45}];
+    ws['!cols'] = [{wch:12},{wch:10},{wch:26},{wch:26},{wch:12},{wch:10},{wch:8},{wch:10},{wch:10},{wch:28},{wch:50}];
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Payments');
     XLSX.writeFile(wb, name + '.xlsx');
   } catch(e){
@@ -766,21 +916,25 @@ function showTab(t){
   $('pageNew').style.display = t==='new' ? '' : 'none';
   $('pageList').style.display = t==='list' ? '' : 'none';
   $('tabNew').classList.toggle('on', t==='new'); $('tabList').classList.toggle('on', t==='list');
-  if (t==='list') loadList();
+  if (t==='list' && ROLE) loadList();
 }
-document.addEventListener('keydown', e => { if (e.key==='Escape') document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); });
+document.addEventListener('keydown', e => {
+  if (!$('imgModal').classList.contains('show')) { if (e.key==='Escape') document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); return; }
+  if (e.key==='ArrowLeft') galMove(-1); else if (e.key==='ArrowRight') galMove(1); else if (e.key==='Escape') closeGal();
+});
 
 /* init */
 (async function init(){
-  staffIdx = Math.min(STAFF.length-1, Number(store.get('pe_staff')||0));
+  staffIdx = Number(store.get('pe_staff')||0);
   [rFrom, rTo] = rangeOf('week');
-  renderStaff(); renderMethods(); renderEntryDate(); renderRange();
-  try {
-    const c = await api('apiConfig');
-    STAFF = c.staff; METHODS = c.methods; PARTIES = c.parties || [];
-    staffIdx = Math.min(staffIdx, STAFF.length-1); if (METHODS.indexOf(method)<0) method = METHODS[0];
-    renderStaff(); renderMethods(); renderParties();
-  } catch(e){ toast('⚠️ ' + e.message, 6000); }
+  lines = [newLine()];
+  renderStaff(); renderLines(); renderEntryDate(); renderRange();
+  const saved = store.get('pe_pw');
+  if (saved) {
+    PW = saved; $('lErr').innerHTML = '<span class="spin"></span>Logging in…';
+    try { applyConfig(await api('apiLogin')); $('login').classList.add('hide'); }
+    catch(e){ PW=''; store.del('pe_pw'); $('lErr').textContent = '❌ ' + e.message; }
+  } else setTimeout(()=>$('lPass').focus(), 50);
 })();
 </script>
 </body>
