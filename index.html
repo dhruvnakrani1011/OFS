@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,9 +152,9 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 .cal{width:340px;max-width:100%}
 .calHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .calHead b{font-size:17px}
-.calHead button{border:0;background:#f1f5f9;width:38px;height:38px;border-radius:10px;font-size:18px}
+.calHead>button:not(.calTitle){flex:none;border:0;background:#f1f5f9;width:38px;height:38px;border-radius:10px;font-size:18px}
 .calHead button:hover{background:#e2e8f0}
-.calTitle{border:0;background:none;font-weight:800;font-size:17px;white-space:nowrap;padding:6px 10px;border-radius:8px}
+.calTitle{flex:1;min-width:0;text-align:center;border:0;background:none;font-weight:800;font-size:17px;white-space:nowrap;padding:6px 10px;border-radius:8px}
 .calHint{text-align:center;font-size:13px;color:var(--blue-d);background:var(--blue-l);border-radius:10px;padding:7px;margin-bottom:8px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .wd{text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:6px 0}
@@ -206,65 +206,65 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 
 <div class="wrap">
   <div class="top"><div class="top-in">
-    <div class="brand"><div class="logo">₹</div><div><h1>Payment Entry</h1><p>પાર્ટીનું પેમેન્ટ આવે એટલે અહીં નોંધો</p></div></div>
+    <div class="brand"><div class="logo">₹</div><div><h1>Payment Entry</h1><p>Record party payments as they arrive</p></div></div>
     <div class="seg">
-      <button class="on" id="tabNew" onclick="showTab('new')">➕ નવી એન્ટ્રી</button>
-      <button id="tabList" onclick="showTab('list')">📋 બધી એન્ટ્રી</button>
+      <button class="on" id="tabNew" onclick="showTab('new')">➕ New Entry</button>
+      <button id="tabList" onclick="showTab('list')">📋 All Entries</button>
     </div>
-    <button class="ownerBtn" id="setBtn" onclick="openStaffSet()" style="display:none">⚙️ સ્ટાફ</button>
-    <button class="ownerBtn" id="ownerBtn" onclick="ownerClick()">🔒 માલિક</button>
+    <button class="ownerBtn" id="setBtn" onclick="openStaffSet()" style="display:none">⚙️ Staff</button>
+    <button class="ownerBtn" id="ownerBtn" onclick="ownerClick()">🔒 Owner</button>
   </div></div>
 
   <!-- ============ NEW ENTRY ============ -->
   <section id="pageNew">
     <div class="card">
-      <h2>👤 એન્ટ્રી કોણ કરે છે?</h2>
+      <h2>👤 Who is entering?</h2>
       <div class="staffrow" id="staffRow"></div>
-      <div class="hint">એન્ટ્રી કરતા પહેલાં પોતાનું નામ પસંદ કરો · પછી દરેક એન્ટ્રીમાં એનું નામ આપોઆપ જશે</div>
+      <div class="hint">Select your name before making entries · it will be recorded on every entry automatically</div>
     </div>
 
     <div class="card">
-      <h2>➕ નવી એન્ટ્રી <span class="sub" id="asStaff"></span></h2>
+      <h2>➕ New Entry <span class="sub" id="asStaff"></span></h2>
 
-      <label class="l">પાર્ટીનું નામ <span class="req">*</span></label>
-      <input class="in" id="fParty" list="partyList" placeholder="જેમ કે: Shree Ganesh Textiles" autocomplete="off">
+      <label class="l">Party Name <span class="req">*</span></label>
+      <input class="in" id="fParty" list="partyList" placeholder="e.g. Shree Ganesh Textiles" autocomplete="off">
       <datalist id="partyList"></datalist>
 
-      <label class="l">પેમેન્ટ પાર્ટીનું નામ <span class="req">*</span> <button type="button" class="same" onclick="$('fPayer').value=$('fParty').value">= પાર્ટી જેવું જ</button></label>
-      <input class="in" id="fPayer" list="partyList" placeholder="જેના નામે / ખાતામાંથી પેમેન્ટ આવ્યું" autocomplete="off">
+      <label class="l">Payment Party Name <span class="req">*</span> <button type="button" class="same" onclick="$('fPayer').value=$('fParty').value">= Same as party</button></label>
+      <input class="in" id="fPayer" list="partyList" placeholder="Name / account the payment came from" autocomplete="off">
 
       <div class="two">
         <div><label class="l">Order ID <span class="req">*</span></label>
           <input class="in" id="fOrder" placeholder="ORD-1045" autocomplete="off" style="text-transform:uppercase"></div>
-        <div><label class="l">રકમ <span class="req">*</span></label>
+        <div><label class="l">Amount <span class="req">*</span></label>
           <div class="rupee"><span>₹</span><input class="in" id="fAmount" inputmode="numeric" placeholder="25,000" autocomplete="off"></div></div>
       </div>
 
       <div class="two">
-        <div><label class="l">તારીખ</label>
+        <div><label class="l">Date</label>
           <button type="button" class="dateBtn" id="fDateBtn" onclick="pickEntryDate()"></button></div>
-        <div><label class="l">પેમેન્ટ રીત</label><div class="mchips" id="mChips"></div></div>
+        <div><label class="l">Payment Method</label><div class="mchips" id="mChips"></div></div>
       </div>
 
-      <label class="l">પેમેન્ટ સ્ક્રીનશોટ (કોપી-પેસ્ટ) <span class="req">*</span></label>
+      <label class="l">Payment Screenshot (copy-paste) <span class="req">*</span></label>
       <div class="drop" id="drop" onclick="if(!photo)$('fFile').click()">
         <div class="row" id="dropEmpty">
           <div class="big">📋</div>
-          <div class="msg"><b>અહીં સ્ક્રીનશોટ પેસ્ટ કરો</b><br><span class="mini">અથવા અહીં ક્લિક કરીને ફોટો પસંદ કરો</span></div>
+          <div class="msg"><b>Paste screenshot here</b><br><span class="mini">or click here to choose an image</span></div>
         </div>
         <div class="row" id="dropFull" style="display:none">
           <img id="prev" alt="">
-          <div class="msg"><b style="color:var(--green)">સ્ક્રીનશોટ પેસ્ટ થઈ ગયો ✅</b><br><span class="mini">ખોટો હોય તો ફરી પેસ્ટ કરો, જૂનો બદલાઈ જશે</span></div>
+          <div class="msg"><b style="color:var(--green)">Screenshot added ✅</b><br><span class="mini">Wrong one? Paste again to replace it</span></div>
           <button class="x" onclick="event.stopPropagation();clearPhoto()">✕</button>
         </div>
-        <div class="tip">💻 <b>કોમ્પ્યુટર:</b> ફોટો કોપી કરો → આ પેજ પર → <kbd>Ctrl</kbd> + <kbd>V</kbd></div>
+        <div class="tip">💻 <b>Computer:</b> copy the image → on this page → <kbd>Ctrl</kbd> + <kbd>V</kbd></div>
       </div>
       <input type="file" id="fFile" accept="image/*" style="display:none">
 
-      <label class="l">નોંધ (વૈકલ્પિક)</label>
-      <input class="in" id="fNote" placeholder="જેમ કે: બાકી ₹5,000 આવતા અઠવાડિયે" autocomplete="off">
+      <label class="l">Note (optional)</label>
+      <input class="in" id="fNote" placeholder="e.g. Balance ₹5,000 next week" autocomplete="off">
 
-      <button class="save" id="saveBtn" onclick="save()">✅ સેવ કરો</button>
+      <button class="save" id="saveBtn" onclick="save()">✅ Save</button>
     </div>
   </section>
 
@@ -277,24 +277,24 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
       </div>
 
       <div class="stats">
-        <div class="stat t"><small id="sTotalLbl">પસંદ કરેલા દિવસોનું કુલ</small><div id="sTotal">₹0</div></div>
-        <div class="stat"><small>એન્ટ્રી</small><div id="sCount">0</div></div>
+        <div class="stat t"><small id="sTotalLbl">Total for selected dates</small><div id="sTotal">₹0</div></div>
+        <div class="stat"><small>Entries</small><div id="sCount">0</div></div>
         <div class="stat p"><small>⏳ Pending</small><div id="sPend">0</div></div>
       </div>
 
       <div class="toolbar">
         <div class="search"><span>🔍</span>
-          <input class="in" id="pSearch" list="partyList" placeholder="પાર્ટી / પેમેન્ટ પાર્ટી / Order ID શોધો…" autocomplete="off">
+          <input class="in" id="pSearch" list="partyList" placeholder="Search party / payment party / Order ID…" autocomplete="off">
           <button class="clr" id="pClr" onclick="clearSearch()">✕</button></div>
         <div class="viewSeg">
-          <button class="on" id="vDate" onclick="setView('date')">📅 તારીખ પ્રમાણે</button>
-          <button id="vParty" onclick="setView('party')">🏢 પાર્ટી પ્રમાણે</button>
+          <button class="on" id="vDate" onclick="setView('date')">📅 By Date</button>
+          <button id="vParty" onclick="setView('party')">🏢 By Party</button>
         </div>
       </div>
 
       <div class="fil" id="filterRow"></div>
-      <div id="listBody"><div class="empty"><span class="spin"></span>લોડ થાય છે…</div></div>
-      <div class="foot">✅ ચેક કરીને ટીક કરો એટલે Approved થાય (ઉપર પસંદ કરેલા સ્ટાફના નામે નોંધાય) · ✏️ = સુધારો · 🗑️ Delete ફક્ત માલિક</div>
+      <div id="listBody"><div class="empty"><span class="spin"></span>Loading…</div></div>
+      <div class="foot">✅ Tick after verifying to mark Approved (recorded under the selected staff) · ✏️ = Edit · 🗑️ Delete is owner-only</div>
     </div>
   </section>
 </div>
@@ -320,8 +320,8 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
   <div class="box">
     <img class="bigImg" id="bigImg" alt="">
     <div class="mbtns">
-      <a class="b" id="bigLink" target="_blank" rel="noopener">Drive માં ખોલો ↗</a>
-      <button class="b pri" onclick="$('imgModal').classList.remove('show')">બંધ કરો</button>
+      <a class="b" id="bigLink" target="_blank" rel="noopener">Open in Drive ↗</a>
+      <button class="b pri" onclick="$('imgModal').classList.remove('show')">Close</button>
     </div>
   </div>
 </div>
@@ -329,57 +329,57 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-r
 <!-- PIN -->
 <div class="modal" id="pinModal" onclick="if(event.target===this)closePin()">
   <div class="box" style="width:320px">
-    <h2 style="margin:0 0 12px">🔒 માલિક PIN</h2>
-    <input class="in" id="pinInput" type="password" inputmode="numeric" placeholder="PIN નાખો">
-    <div class="mbtns"><button class="b" onclick="closePin()">રદ</button><button class="b pri" onclick="submitPin()">ખોલો</button></div>
+    <h2 style="margin:0 0 12px">🔒 Owner PIN</h2>
+    <input class="in" id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN">
+    <div class="mbtns"><button class="b" onclick="closePin()">Cancel</button><button class="b pri" onclick="submitPin()">Unlock</button></div>
   </div>
 </div>
 
 <!-- edit -->
 <div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
   <div class="box" style="width:520px">
-    <h2 style="margin:0 0 4px">✏️ એન્ટ્રી સુધારો</h2>
+    <h2 style="margin:0 0 4px">✏️ Edit Entry</h2>
     <div class="mini" id="eInfo"></div>
-    <label class="l">પાર્ટીનું નામ *</label><input class="in" id="eParty" list="partyList" autocomplete="off">
-    <label class="l">પેમેન્ટ પાર્ટીનું નામ * <button type="button" class="same" onclick="$('ePayer').value=$('eParty').value">= પાર્ટી જેવું જ</button></label>
+    <label class="l">Party Name *</label><input class="in" id="eParty" list="partyList" autocomplete="off">
+    <label class="l">Payment Party Name * <button type="button" class="same" onclick="$('ePayer').value=$('eParty').value">= Same as party</button></label>
     <input class="in" id="ePayer" list="partyList" autocomplete="off">
     <div class="two">
       <div><label class="l">Order ID *</label><input class="in" id="eOrder" style="text-transform:uppercase" autocomplete="off"></div>
-      <div><label class="l">રકમ *</label><div class="rupee"><span>₹</span><input class="in amtIn" id="eAmount" inputmode="numeric" autocomplete="off"></div></div>
+      <div><label class="l">Amount *</label><div class="rupee"><span>₹</span><input class="in amtIn" id="eAmount" inputmode="numeric" autocomplete="off"></div></div>
     </div>
     <div class="two">
-      <div><label class="l">તારીખ</label><button type="button" class="dateBtn" id="eDateBtn" onclick="pickEditDate()"></button></div>
-      <div><label class="l">પેમેન્ટ રીત</label><div class="mchips" id="eMChips"></div></div>
+      <div><label class="l">Date</label><button type="button" class="dateBtn" id="eDateBtn" onclick="pickEditDate()"></button></div>
+      <div><label class="l">Payment Method</label><div class="mchips" id="eMChips"></div></div>
     </div>
-    <label class="l">નોંધ</label><input class="in" id="eNote" autocomplete="off">
-    <div class="mbtns"><button class="b" onclick="closeEdit()">રદ</button><button class="b ok" id="eSave" onclick="saveEdit()">✅ સુધારો સેવ કરો</button></div>
+    <label class="l">Note</label><input class="in" id="eNote" autocomplete="off">
+    <div class="mbtns"><button class="b" onclick="closeEdit()">Cancel</button><button class="b ok" id="eSave" onclick="saveEdit()">✅ Save Changes</button></div>
   </div>
 </div>
 
 <!-- staff settings -->
 <div class="modal" id="staffModal" onclick="if(event.target===this)$('staffModal').classList.remove('show')">
   <div class="box" style="width:400px">
-    <h2 style="margin:0 0 4px">⚙️ સ્ટાફનાં નામ</h2>
-    <div class="mini" style="margin-bottom:12px">નામ બદલશો તો જૂની એન્ટ્રીમાં પણ નવું નામ આવી જશે</div>
+    <h2 style="margin:0 0 4px">⚙️ Staff Names</h2>
+    <div class="mini" style="margin-bottom:12px">Renaming also updates the name on past entries</div>
     <div id="stList"></div>
-    <button class="b" onclick="stAdd()">➕ સ્ટાફ ઉમેરો</button>
-    <div class="mbtns"><button class="b" onclick="$('staffModal').classList.remove('show')">રદ</button><button class="b ok" onclick="stSave()">✅ સેવ કરો</button></div>
+    <button class="b" onclick="stAdd()">➕ Add Staff</button>
+    <div class="mbtns"><button class="b" onclick="$('staffModal').classList.remove('show')">Cancel</button><button class="b ok" onclick="stSave()">✅ Save</button></div>
   </div>
 </div>
 
 <!-- confirm -->
 <div class="modal" id="askModal">
   <div class="box" style="width:360px">
-    <h2 style="margin:0 0 8px">⚠️ ધ્યાન આપો</h2>
+    <h2 style="margin:0 0 8px">⚠️ Please Confirm</h2>
     <div id="askText" style="line-height:1.5"></div>
-    <div class="mbtns"><button class="b" id="askNo">ના</button><button class="b ok" id="askYes">હા</button></div>
+    <div class="mbtns"><button class="b" id="askNo">No</button><button class="b ok" id="askYes">Yes</button></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-let STAFF = ['સ્ટાફ 1','સ્ટાફ 2','સ્ટાફ 3'];
+let STAFF = ['Staff 1','Staff 2','Staff 3'];
 let METHODS = ['UPI','Cash','LLP'];
 let PARTIES = [];
 let staffIdx = 0, method = 'UPI', entryDate = new Date(), photo = null;
@@ -397,36 +397,36 @@ const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return
 const same = (a,b) => a && b && iso(a)===iso(b);
 const inr = n => '₹' + Number(n||0).toLocaleString('en-IN');
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GU_M = ['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર'];
-const GU_D = ['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'];
-const GU_WD = ['સો','મં','બુ','ગુ','શુ','શ','ર'];
+const GU_M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const GU_D = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const GU_WD = ['Mo','Tu','We','Th','Fr','Sa','Su'];
 const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
 function toast(msg, ms){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'), ms||2600); }
-function dayLabel(d){ const t=today0(); return same(d,t)?'આજે':same(d,addDays(t,-1))?'ગઈકાલે':GU_D[d.getDay()]; }
+function dayLabel(d){ const t=today0(); return same(d,t)?'Today':same(d,addDays(t,-1))?'Yesterday':GU_D[d.getDay()]; }
 
 /* ===================================================================
-   👇 Apps Script Deploy પછી મળેલી /exec link અહીં મૂકો (ફક્ત આ એક જ લાઈન)
+   👇 Paste your Apps Script /exec link here (only this one line)
    =================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbyUsXZsdwNr_sxgNQo5KcX9hoSX9DoEhZOSbPMju8VrBT5K9GJVgFQaQKAvy0siIqvj/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwIuvxHFFNGoeYnPC7AaKyRrnQavc8k9QWxcxz5ER54J-W1KgsPhnS8Q8mXcQRVu0KF/exec';
 /* =================================================================== */
 
 async function api(fn, ...args){
   const url = API_URL.trim().replace(/\/u\/\d+\//, '/');
-  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) throw new Error('index.html માં API_URL (/exec link) મૂકો');
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) throw new Error('Set API_URL (/exec link) in index.html');
   let res;
   try {
     res = await fetch(url, { method:'POST', redirect:'follow', body: JSON.stringify({ fn, args }) });
   } catch(e) {
-    throw new Error('Server સાથે જોડાણ ન થયું — Apps Script માં Access "Anyone" રાખી New version Deploy કરો');
+    throw new Error('Could not reach the server — in Apps Script set Access to "Anyone" and deploy a New version');
   }
   let j;
-  try { j = await res.json(); } catch(e) { throw new Error('Server નો જવાબ ખોટો — Apps Script ફરી Deploy (New version) કરો'); }
+  try { j = await res.json(); } catch(e) { throw new Error('Invalid server response — redeploy Apps Script (New version)'); }
   if (!j.ok) throw new Error(j.error || 'Error');
   return j.result;
 }
 function ask(text, yes){
   return new Promise(res => {
-    $('askText').textContent = text; $('askYes').textContent = yes || 'હા, સેવ કરો'; $('askModal').classList.add('show');
+    $('askText').textContent = text; $('askYes').textContent = yes || 'Yes, Save'; $('askModal').classList.add('show');
     $('askYes').onclick = () => { $('askModal').classList.remove('show'); res(true); };
     $('askNo').onclick  = () => { $('askModal').classList.remove('show'); res(false); };
   });
@@ -447,8 +447,8 @@ function calToday(){ const t=new Date(); cal.view=new Date(t.getFullYear(),t.get
 function renderCal(){
   const v = cal.view, t = today0();
   $('calTitle').textContent = GU_M[v.getMonth()] + ' ' + v.getFullYear();
-  $('calHint').textContent = cal.mode==='single' ? '📅 તારીખ પસંદ કરો'
-    : (!cal.picking ? '① શરૂની તારીખ પસંદ કરો' : '② છેલ્લી તારીખ પસંદ કરો');
+  $('calHint').textContent = cal.mode==='single' ? '📅 Select a date'
+    : (!cal.picking ? '① Select start date' : '② Select end date');
   let h = GU_WD.map((w,i)=>`<div class="wd ${i===6?'sun':''}">${w}</div>`).join('');
   const off = (v.getDay()+6)%7, days = new Date(v.getFullYear(), v.getMonth()+1, 0).getDate();
   for (let i=0;i<off;i++) h += '<div></div>';
@@ -468,13 +468,13 @@ function renderCal(){
 
   if (cal.mode==='single'){
     $('calSel').innerHTML = '';
-    $('calQuick').innerHTML = [['આજે',0],['ગઈકાલે',-1],['આગલો દિવસ (પરમદિવસ)',-2]]
+    $('calQuick').innerHTML = [['Today',0],['Yesterday',-1],['2 days ago',-2]]
       .map(([l,n])=>`<button onclick="calClick(${addDays(t,n).getTime()})">${l}</button>`).join('');
-    $('calBtns').innerHTML = `<button class="b" onclick="closeCal()">બંધ કરો</button>`;
+    $('calBtns').innerHTML = `<button class="b" onclick="closeCal()">Close</button>`;
   } else {
-    $('calSel').innerHTML = `<div>તારીખથી<b>${cal.a?dmy(cal.a):'—'}</b></div><div>તારીખ સુધી<b>${cal.b?dmy(cal.b):'—'}</b></div>`;
+    $('calSel').innerHTML = `<div>From<b>${cal.a?dmy(cal.a):'—'}</b></div><div>To<b>${cal.b?dmy(cal.b):'—'}</b></div>`;
     $('calQuick').innerHTML = RANGES.map(([k,l])=>`<button onclick="calQuickRange('${k}')">${l}</button>`).join('');
-    $('calBtns').innerHTML = `<button class="b" onclick="closeCal()">રદ</button><button class="b pri" ${cal.a&&cal.b?'':'disabled style="opacity:.5"'} onclick="calApply()">✅ લાગુ કરો</button>`;
+    $('calBtns').innerHTML = `<button class="b" onclick="closeCal()">Cancel</button><button class="b pri" ${cal.a&&cal.b?'':'disabled style="opacity:.5"'} onclick="calApply()">✅ Apply</button>`;
   }
 }
 function calClick(ms){
@@ -491,7 +491,7 @@ function calApply(){ if (!(cal.a&&cal.b)) return; closeCal(); cal.onDone(cal.a,c
 function renderStaff(){
   $('staffRow').innerHTML = STAFF.map((s,i)=>
     `<button class="staff ${i===staffIdx?'on':''}" onclick="pickStaff(${i})"><span class="dot c${i%5}">${i+1}</span>${esc(s)}</button>`).join('');
-  $('asStaff').textContent = '· ' + STAFF[staffIdx] + ' તરીકે';
+  $('asStaff').textContent = '· as ' + STAFF[staffIdx] + '';
 }
 function pickStaff(i){ staffIdx=i; store.set('pe_staff', String(i)); renderStaff(); }
 function renderMethods(){
@@ -519,9 +519,9 @@ function loadImage(file){
     const du = c.toDataURL('image/jpeg', 0.82);
     photo = { mime:'image/jpeg', data: du.split(',')[1] };
     $('prev').src = du; $('dropEmpty').style.display='none'; $('dropFull').style.display='flex'; $('drop').classList.add('has');
-    URL.revokeObjectURL(url); toast('📋 સ્ક્રીનશોટ આવી ગયો');
+    URL.revokeObjectURL(url); toast('📋 Screenshot added');
   };
-  img.onerror = () => toast('❌ ફોટો વાંચી ન શકાયો');
+  img.onerror = () => toast('❌ Could not read the image');
   img.src = url;
 }
 function clearPhoto(){ photo=null; $('dropEmpty').style.display='flex'; $('dropFull').style.display='none'; $('drop').classList.remove('has'); }
@@ -533,25 +533,25 @@ $('fAmount').addEventListener('input', e => { const v=e.target.value.replace(/[^
 async function save(force){
   const d = { staff: STAFF[staffIdx], party: $('fParty').value.trim(), payer: $('fPayer').value.trim(), orderId: $('fOrder').value.trim().toUpperCase(),
     amount: $('fAmount').value.replace(/[^0-9.]/g,''), date: iso(entryDate), method, note: $('fNote').value.trim(), photo, force: !!force };
-  if (!d.party)   { $('fParty').focus();  return toast('પાર્ટીનું નામ નાખો'); }
-  if (!d.payer)   { $('fPayer').focus();  return toast('પેમેન્ટ પાર્ટીનું નામ નાખો'); }
-  if (!d.orderId) { $('fOrder').focus();  return toast('Order ID નાખો'); }
-  if (!(Number(d.amount)>0)) { $('fAmount').focus(); return toast('રકમ નાખો'); }
-  if (!photo) return toast('📋 સ્ક્રીનશોટ પેસ્ટ કરો');
-  const b = $('saveBtn'); b.disabled=true; b.innerHTML='<span class="spin"></span>સેવ થાય છે…';
+  if (!d.party)   { $('fParty').focus();  return toast('Enter the party name'); }
+  if (!d.payer)   { $('fPayer').focus();  return toast('Enter the payment party name'); }
+  if (!d.orderId) { $('fOrder').focus();  return toast('Enter the Order ID'); }
+  if (!(Number(d.amount)>0)) { $('fAmount').focus(); return toast('Enter the amount'); }
+  if (!photo) return toast('📋 Paste the screenshot');
+  const b = $('saveBtn'); b.disabled=true; b.innerHTML='<span class="spin"></span>Saving…';
   try {
     const r = await api('apiAdd', d);
-    if (r.duplicate) { b.disabled=false; b.textContent='✅ સેવ કરો'; if (await ask(r.error + '\n\nતો પણ સેવ કરવું છે?')) return save(true); return; }
+    if (r.duplicate) { b.disabled=false; b.textContent='✅ Save'; if (await ask(r.error + '\n\nSave anyway?')) return save(true); return; }
     addParties(d.party, d.payer);
     $('fParty').value=''; $('fPayer').value=''; $('fOrder').value=''; $('fAmount').value=''; $('fNote').value=''; clearPhoto();
-    toast('✅ સેવ થઈ ગયું — ' + d.party + ' · ' + inr(d.amount), 3200);
+    toast('✅ Saved — ' + d.party + ' · ' + inr(d.amount), 3200);
     $('fParty').focus();
   } catch(e){ toast('❌ ' + e.message, 5000); }
-  b.disabled=false; b.textContent='✅ સેવ કરો';
+  b.disabled=false; b.textContent='✅ Save';
 }
 
 /* ---------- list ---------- */
-const RANGES = [['today','આજે'],['yday','ગઈકાલે'],['week','આ અઠવાડિયું'],['month','આ મહિનો'],['lmonth','ગયો મહિનો']];
+const RANGES = [['today','Today'],['yday','Yesterday'],['week','This Week'],['month','This Month'],['lmonth','Last Month']];
 function rangeOf(k){
   const t = today0();
   if (k==='today') return [t,t];
@@ -562,18 +562,18 @@ function rangeOf(k){
 }
 function renderRange(){
   $('rangeChips').innerHTML = RANGES.map(([k,l])=>`<button class="qchip ${k===rangeKey?'on':''}" onclick="setRange('${k}')">${l}</button>`).join('')
-    + `<button class="qchip ${rangeKey===''?'on':''}" onclick="pickRange()">🗓️ બીજી તારીખ</button>`;
+    + `<button class="qchip ${rangeKey===''?'on':''}" onclick="pickRange()">🗓️ Custom</button>`;
   const days = Math.round((rTo-rFrom)/864e5)+1;
-  $('rangeBtn').innerHTML = `<span class="ic">📅</span><span><small>તારીખથી → તારીખ સુધી</small><b>${dmy(rFrom)}</b> → <b>${dmy(rTo)}</b> <span class="mini">(${days} દિવસ)</span></span><span class="chev">બદલો ▾</span>`;
+  $('rangeBtn').innerHTML = `<span class="ic">📅</span><span><small>From → To</small><b>${dmy(rFrom)}</b> → <b>${dmy(rTo)}</b> <span class="mini">(${days} days)</span></span><span class="chev">Change ▾</span>`;
 }
 function setRange(k){ const [a,b]=rangeOf(k); applyRange(a,b,k); }
 function applyRange(a,b,k){ rFrom=a; rTo=b; rangeKey=k||''; renderRange(); loadList(); }
 function pickRange(){ openCal({ mode:'range', a:rFrom, b:rTo, onDone:applyRange }); }
 
 async function loadList(){
-  $('listBody').innerHTML = '<div class="empty"><span class="spin"></span>લોડ થાય છે…</div>';
+  $('listBody').innerHTML = '<div class="empty"><span class="spin"></span>Loading…</div>';
   try { entries = await api('apiList', iso(rFrom), iso(rTo)); renderList(); }
-  catch(e){ $('listBody').innerHTML = `<div class="empty">❌ ${esc(e.message)}<br><br><button class="b" onclick="loadList()">🔄 ફરી પ્રયાસ કરો</button></div>`; }
+  catch(e){ $('listBody').innerHTML = `<div class="empty">❌ ${esc(e.message)}<br><br><button class="b" onclick="loadList()">🔄 Try again</button></div>`; }
 }
 
 function setView(v){ view=v; $('vDate').classList.toggle('on',v==='date'); $('vParty').classList.toggle('on',v==='party'); renderList(); }
@@ -589,17 +589,17 @@ function renderList(){
   const q = $('pSearch').value.trim();
   $('pClr').style.display = q ? 'block' : 'none';
   const all = base(), pend = all.filter(e=>e.status!=='Approved');
-  $('sTotalLbl').textContent = q ? `"${q}" નું કુલ` : 'પસંદ કરેલા દિવસોનું કુલ';
+  $('sTotalLbl').textContent = q ? `Total for "${q}"` : 'Total for selected dates';
   $('sTotal').textContent = inr(all.reduce((s,e)=>s+e.amount,0));
   $('sCount').textContent = all.length;
   $('sPend').innerHTML = pend.length + (pend.length?` <small>${inr(pend.reduce((s,e)=>s+e.amount,0))}</small>`:'');
 
-  const f = [['all','બધા',''],['pending','⏳ ફક્ત Pending','pend']].concat(STAFF.map(s=>[s,s,'']));
+  const f = [['all','All',''],['pending','⏳ Pending only','pend']].concat(STAFF.map(s=>[s,s,'']));
   $('filterRow').innerHTML = f.map(([k,l,c])=>`<button class="pill ${c} ${filter===k?'on':''}" onclick="setFilter('${esc(k)}')">${esc(l)}</button>`).join('')
-    + `<button class="xl" onclick="exportExcel()">⬇️ Excel (આ તારીખો)</button>`;
+    + `<button class="xl" onclick="exportExcel()">⬇️ Excel (these dates)</button>`;
 
   const rows = visible();
-  if (!rows.length) { $('listBody').innerHTML = '<div class="empty">📭 કોઈ એન્ટ્રી નથી</div>'; return; }
+  if (!rows.length) { $('listBody').innerHTML = '<div class="empty">📭 No entries</div>'; return; }
   view==='party' ? renderPartyView(rows) : renderDateView(rows);
 }
 
@@ -607,10 +607,10 @@ function renderDateView(rows){
   const groups = {};
   rows.forEach(e => (groups[e.date] = groups[e.date] || []).push(e));
   let h = `<div class="ent head" style="color:var(--muted);font-size:12px;font-weight:600;border:0;padding-bottom:0">
-    <div>કોણે</div><div>પાર્ટી</div><div>Order ID</div><div style="text-align:right">રકમ</div><div>ફોટો</div><div>ચેક કરો</div><div></div></div>`;
+    <div>By</div><div>Party</div><div>Order ID</div><div style="text-align:right">Amount</div><div>Photo</div><div>Check</div><div></div></div>`;
   Object.keys(groups).sort().reverse().forEach(d => {
     const g = groups[d], dt = fromIso(d), lbl = dayLabel(dt);
-    h += `<div class="day"><div>📅 ${lbl} · ${dmy(dt)}</div><span>${g.length} એન્ટ્રી · કુલ <b>${inr(g.reduce((s,e)=>s+e.amount,0))}</b></span></div>`;
+    h += `<div class="day"><div>📅 ${lbl} · ${dmy(dt)}</div><span>${g.length} entries · Total <b>${inr(g.reduce((s,e)=>s+e.amount,0))}</b></span></div>`;
     g.forEach(e => {
       const si = Math.max(0, STAFF.indexOf(e.staff)), ok = e.status==='Approved';
       h += `<div class="ent">
@@ -621,7 +621,7 @@ function renderDateView(rows){
         <div class="c-ph">${e.fileId?`<img class="thumb" loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(e.fileId)}&sz=w200" onerror="photoFallback(this,'${esc(e.fileId)}')" onclick="openImg('${esc(e.fileId)}','${esc(e.photoUrl)}',this)">`:''}</div>
         <div class="c-ck"><label class="chk"><input type="checkbox" ${ok?'checked':''} onchange="toggle('${esc(e.id)}',this)">
           <span class="st ${ok?'a':'p'}">${ok?'✓ Approved':'Pending'}</span></label>${ok&&e.checkedBy?`<div class="mini">✔ ${esc(e.checkedBy)}</div>`:''}</div>
-        <div class="c-act"><button class="ib" title="સુધારો" onclick="openEdit('${esc(e.id)}')">✏️</button>${isOwner?`<button class="ib del" title="Delete" onclick="delEntry('${esc(e.id)}')">🗑️</button>`:''}</div>
+        <div class="c-act"><button class="ib" title="Edit" onclick="openEdit('${esc(e.id)}')">✏️</button>${isOwner?`<button class="ib del" title="Delete" onclick="delEntry('${esc(e.id)}')">🗑️</button>`:''}</div>
       </div>`;
     });
   });
@@ -636,16 +636,16 @@ function renderPartyView(rows){
     p.n++; p.total += e.amount; if (e.status!=='Approved') p.pend += e.amount; if (e.date>p.last) p.last=e.date;
   });
   const list = Object.values(m).sort((a,b)=>b.total-a.total);
-  let h = `<div class="pt h"><div>પાર્ટી</div><div class="r hm">એન્ટ્રી</div><div class="r">કુલ રકમ</div><div class="r hm">Pending</div><div class="r hm">છેલ્લું પેમેન્ટ</div></div>`;
+  let h = `<div class="pt h"><div>Party</div><div class="r hm">Entries</div><div class="r">Total</div><div class="r hm">Pending</div><div class="r hm">Last Payment</div></div>`;
   list.forEach(p => {
     h += `<div class="pt" data-p="${esc(p.name)}" onclick="filterParty(this.dataset.p)">
-      <div><b>🏢 ${esc(p.name)}</b><div class="mini">${p.n} એન્ટ્રી · છેલ્લે ${dmy(fromIso(p.last))}${p.pend?` · <span style="color:var(--amber)">Pending ${inr(p.pend)}</span>`:''}</div></div>
+      <div><b>🏢 ${esc(p.name)}</b><div class="mini">${p.n} entries · last ${dmy(fromIso(p.last))}${p.pend?` · <span style="color:var(--amber)">Pending ${inr(p.pend)}</span>`:''}</div></div>
       <div class="r hm">${p.n}</div>
       <div class="r amt">${inr(p.total)}</div>
       <div class="r hm" style="color:${p.pend?'var(--amber)':'var(--muted)'};font-weight:700">${p.pend?inr(p.pend):'—'}</div>
       <div class="r hm mini">${dmy(fromIso(p.last))}</div></div>`;
   });
-  $('listBody').innerHTML = h + `<div class="mini" style="margin-top:8px">👉 પાર્ટી પર ક્લિક કરો એટલે એની બધી એન્ટ્રી દેખાશે</div>`;
+  $('listBody').innerHTML = h + `<div class="mini" style="margin-top:8px">👉 Click a party to see all its entries</div>`;
 }
 
 /* photos */
@@ -666,7 +666,7 @@ async function toggle(id, cb){
   const e = entries.find(x=>x.id===id); if (!e) return;
   const by = STAFF[staffIdx], prev = [e.status, e.checkedBy];
   e.status = cb.checked ? 'Approved' : 'Pending'; e.checkedBy = cb.checked ? by : ''; renderList();
-  try { await api('apiSetStatus', id, cb.checked, by); toast(cb.checked ? '✅ Approved — ' + by : '⏳ Pending કર્યું'); }
+  try { await api('apiSetStatus', id, cb.checked, by); toast(cb.checked ? '✅ Approved — ' + by : '⏳ Marked Pending'); }
   catch(err){ [e.status, e.checkedBy] = prev; renderList(); toast('❌ ' + err.message, 4000); }
 }
 
@@ -680,7 +680,7 @@ function openEdit(id){
   editId = id; eMethod = e.method; eDate = fromIso(e.date);
   $('eParty').value = e.party; $('ePayer').value = e.payer; $('eOrder').value = e.orderId;
   $('eAmount').value = Number(e.amount).toLocaleString('en-IN'); $('eNote').value = e.note;
-  $('eInfo').textContent = 'એન્ટ્રી: ' + e.staff + ' · ' + e.created + (e.edited ? ' · છેલ્લો સુધારો: ' + e.edited : '');
+  $('eInfo').textContent = 'Entered by: ' + e.staff + ' · ' + e.created + (e.edited ? ' · Last edited: ' + e.edited : '');
   renderEMethods(); renderEDate(); $('editModal').classList.add('show');
 }
 function closeEdit(){ $('editModal').classList.remove('show'); editId=null; }
@@ -688,21 +688,21 @@ async function saveEdit(force){
   const d = { party:$('eParty').value.trim(), payer:$('ePayer').value.trim(), orderId:$('eOrder').value.trim().toUpperCase(),
     amount:$('eAmount').value.replace(/[^0-9.]/g,''), date: iso(eDate), method: eMethod, note:$('eNote').value.trim(),
     by: STAFF[staffIdx], force: !!force };
-  if (!d.party || !d.payer || !d.orderId || !(Number(d.amount)>0)) return toast('બધાં * વાળાં ખાનાં ભરો');
+  if (!d.party || !d.payer || !d.orderId || !(Number(d.amount)>0)) return toast('Fill in all * fields');
   const b = $('eSave'); b.disabled = true;
   try {
     const r = await api('apiUpdate', editId, d);
     b.disabled = false;
-    if (r.duplicate) { if (await ask(r.error + '\n\nતો પણ સેવ કરવું છે?')) return saveEdit(true); return; }
-    addParties(d.party, d.payer); closeEdit(); toast('✅ સુધારો સેવ થયો'); loadList();
+    if (r.duplicate) { if (await ask(r.error + '\n\nSave anyway?')) return saveEdit(true); return; }
+    addParties(d.party, d.payer); closeEdit(); toast('✅ Changes saved'); loadList();
   } catch(e){ b.disabled = false; toast('❌ ' + e.message, 5000); }
 }
 
 /* delete (owner only) */
 async function delEntry(id){
   const e = entries.find(x=>x.id===id); if (!e || !isOwner) return;
-  if (!(await ask(`${e.party} · ${e.orderId} · ${inr(e.amount)}\n\nઆ એન્ટ્રી કાયમ માટે delete કરવી છે?`, '🗑️ હા, Delete'))) return;
-  try { await api('apiDelete', id, ownerPin); entries = entries.filter(x=>x.id!==id); renderList(); toast('🗑️ Delete થઈ ગઈ'); }
+  if (!(await ask(`${e.party} · ${e.orderId} · ${inr(e.amount)}\n\nPermanently delete this entry?`, '🗑️ Yes, Delete'))) return;
+  try { await api('apiDelete', id, ownerPin); entries = entries.filter(x=>x.id!==id); renderList(); toast('🗑️ Deleted'); }
   catch(err){ toast('❌ ' + err.message, 4000); }
 }
 
@@ -714,19 +714,19 @@ function stRender(){
     <input class="in" value="${esc(n)}" oninput="stDraft[${i}]=this.value">
     ${stDraft.length>1?`<button class="ib del" onclick="stDraft.splice(${i},1);stRender()">✕</button>`:''}</div>`).join('');
 }
-function stAdd(){ if (stDraft.length>=8) return toast('વધુમાં વધુ 8'); stDraft.push('સ્ટાફ ' + (stDraft.length+1)); stRender(); }
+function stAdd(){ if (stDraft.length>=8) return toast('Maximum 8 staff'); stDraft.push('Staff ' + (stDraft.length+1)); stRender(); }
 async function stSave(){
   try {
     STAFF = await api('apiSaveStaff', stDraft, ownerPin);
     staffIdx = Math.min(staffIdx, STAFF.length-1); renderStaff();
-    $('staffModal').classList.remove('show'); toast('✅ સ્ટાફનાં નામ સેવ થયાં');
+    $('staffModal').classList.remove('show'); toast('✅ Staff names saved');
     if ($('pageList').style.display!=='none') loadList();
   } catch(e){ toast('❌ ' + e.message, 4000); }
 }
 
 /* owner */
 function ownerClick(){
-  if (isOwner){ isOwner=false; ownerPin=''; $('setBtn').style.display='none'; $('ownerBtn').textContent='🔒 માલિક'; $('ownerBtn').classList.remove('on'); renderList(); return; }
+  if (isOwner){ isOwner=false; ownerPin=''; $('setBtn').style.display='none'; $('ownerBtn').textContent='🔒 Owner'; $('ownerBtn').classList.remove('on'); renderList(); return; }
   $('pinInput').value=''; $('pinModal').classList.add('show'); setTimeout(()=>$('pinInput').focus(),50);
 }
 function closePin(){ $('pinModal').classList.remove('show'); }
@@ -734,19 +734,19 @@ $('pinInput').addEventListener('keydown', e => { if (e.key==='Enter') submitPin(
 async function submitPin(){
   const pin = $('pinInput').value;
   try {
-    if (!(await api('apiCheckPin', pin))) return toast('❌ ખોટો PIN');
+    if (!(await api('apiCheckPin', pin))) return toast('❌ Wrong PIN');
     isOwner=true; ownerPin=pin; closePin();
-    $('ownerBtn').textContent='🔓 માલિક ચાલુ'; $('ownerBtn').classList.add('on'); $('setBtn').style.display='';
-    toast('✅ માલિક મોડ ચાલુ — Delete અને ⚙️ સ્ટાફ સેટિંગ ખુલ્યાં');
+    $('ownerBtn').textContent='🔓 Owner On'; $('ownerBtn').classList.add('on'); $('setBtn').style.display='';
+    toast('✅ Owner mode on — Delete and ⚙️ Staff settings unlocked');
     $('pageList').style.display==='none' ? showTab('list') : renderList();
   } catch(e){ toast('❌ ' + e.message); }
 }
 
 /* excel */
 function exportExcel(){
-  const rows = visible().map(e => ({ 'તારીખ': dmy(fromIso(e.date)), 'સ્ટાફ': e.staff, 'પાર્ટી': e.party, 'પેમેન્ટ પાર્ટી': e.payer, 'Order ID': e.orderId,
-    'રકમ': e.amount, 'રીત': e.method, 'Status': e.status, 'ચેક કોણે': e.checkedBy, 'નોંધ': e.note, 'સ્ક્રીનશોટ': e.photoUrl }));
-  if (!rows.length) return toast('કોઈ એન્ટ્રી નથી');
+  const rows = visible().map(e => ({ 'Date': dmy(fromIso(e.date)), 'Staff': e.staff, 'Party': e.party, 'Payment Party': e.payer, 'Order ID': e.orderId,
+    'Amount': e.amount, 'Method': e.method, 'Status': e.status, 'Checked By': e.checkedBy, 'Note': e.note, 'Screenshot': e.photoUrl }));
+  if (!rows.length) return toast('No entries');
   const name = `Payments_${dmy(rFrom)}_to_${dmy(rTo)}`;
   try {
     if (!window.XLSX) throw 0;
