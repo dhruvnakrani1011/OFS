@@ -187,11 +187,40 @@ input{font-family:inherit}
 .tc-bot{display:flex;flex-wrap:wrap;row-gap:12px;align-items:flex-end;gap:22px;border-top:1.5px dashed var(--line);margin-top:18px;padding-top:16px;position:relative;z-index:1}
 .tc-bot small{display:block;font-size:13px;color:#64748b;white-space:nowrap}
 .tc-bot b{font-size:22px}
-.bars{margin-left:auto;display:flex;gap:6px;align-items:flex-end}
-.bars div{display:flex;flex-direction:column;align-items:center;gap:4px}
-.bars i{display:block;width:13px;border-radius:5px;background:#e8ebf3;min-height:6px}
-.bars i.now{background:var(--tc)}
-.bars span{font-size:10px;color:#94a3b8;font-weight:600}
+.warn{position:absolute;right:18px;top:18px;z-index:1;font-size:13px;font-weight:800;border-radius:999px;padding:5px 12px;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.warn.ok{background:#dcfce7;color:#15803d;border-color:#bbf7d0}
+.tc-bot{align-items:center}
+.tc-st{display:grid;grid-template-columns:auto auto;gap:6px 22px;align-items:center}
+.tc-st small{font-size:13px;color:#64748b}
+.tc-st b{font-size:20px}
+.mcal{margin-left:auto;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px;width:206px;flex:none}
+.mcal-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}
+.mcal-h button{border:0;background:none;width:22px;height:22px;border-radius:6px;color:#64748b;font-size:14px}
+.mcal-h button:hover{background:#e2e8f0}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mg .w{font-size:9px;color:#94a3b8;text-align:center;font-weight:700}
+.mg .c{height:21px;border-radius:5px;font-size:10px;font-weight:700;display:grid;place-items:center;border:0;padding:0;background:none;color:#cbd5e1}
+.mg .c.ok{background:#dcfce7;color:#166534}
+.mg .c.miss{background:#dc2626;color:#fff}
+.mg .c.sun{color:#cbd5e1}
+.mg .c.fut{color:#cbd5e1}
+.mg .c.td{box-shadow:inset 0 0 0 2px #0f172a}
+.mg .c.sel{outline:2px solid #0f172a;outline-offset:1px}
+.mg button.c{cursor:pointer}
+.mg button.c:hover{filter:brightness(.95)}
+.mcal .ld{font-size:11px;color:var(--muted);text-align:center;padding:40px 0}
+.legend{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;color:#475569;margin-top:14px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.dpop{position:absolute;z-index:45;width:290px;background:#fff;border:2px solid var(--red);border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.dpop.ok{border-color:var(--green)}
+.dpop::before{content:"";position:absolute;top:-9px;left:var(--ax,140px);width:14px;height:14px;background:#fff;border-left:2px solid var(--red);border-top:2px solid var(--red);transform:rotate(45deg)}
+.dpop.ok::before{border-color:var(--green)}
+.dpop h4{margin:0 0 4px;font-size:16px;color:#b91c1c}
+.dpop.ok h4{color:var(--green-d)}
+.dpop p{margin:0 0 12px;font-size:13px;color:#475569}
+.dpop .go{width:100%;border:0;border-radius:11px;padding:11px;font-weight:800;font-size:14px;color:#fff;background:var(--red)}
+.dpop.ok .go{background:var(--green)}
+.dpop .go2{width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px;font-weight:700;font-size:13px}
 
 /* ---------- OWNER list ---------- *//* ---------- OWNER list ---------- */
 .ocard{background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;overflow:hidden}
@@ -847,7 +876,7 @@ async function save(force){
     addParties(d.party, ...d.lines.map(l=>l.payer));
     const total = d.lines.reduce((s,l)=>s+l.amount,0);
     $('fParty').value=''; $('fOrder').value=''; $('fNote').value='';
-    lines = [newLine()]; activeLine = 0; renderLines(); entries._loaded = false;
+    lines = [newLine()]; activeLine = 0; renderLines(); entries._loaded = false; Object.keys(monthCache).forEach(k => delete monthCache[k]);
     toast(`✅ Saved — ${d.party} · ${inr(total)}` + (d.lines.length>1?` (${d.lines.length} payments)`:''), 3200);
     $('fParty').focus();
   } catch(e){ toast('❌ ' + e.message, 5000); }
@@ -857,6 +886,7 @@ async function save(force){
 /* ---------- data ---------- */
 async function loadList(){
   if (page==='list') $('listBody').innerHTML = '<div class="empty"><span class="spin"></span>Loading…</div>';
+  Object.keys(monthCache).forEach(k => delete monthCache[k]);
   try { entries = await api('apiList', iso(rFrom), iso(rTo)); entries._loaded = true; selected.clear(); renderAll(); }
   catch(e){ $('listBody').innerHTML = `<div class="empty">❌ ${esc(e.message)}<br><br><button class="b" onclick="loadList()">🔄 Try again</button></div>`; }
 }
@@ -1037,7 +1067,7 @@ function renderTeam(){
     const Pn = o.L.filter(e=>stOf(e)==='pending').length, An = o.L.filter(e=>stOf(e)==='approved').length;
     return `<div class="tcard ${staffF===o.s?'on':''}" style="--tc:${col}" data-s="${esc(o.s)}" onclick="staffF=staffF===this.dataset.s?'':this.dataset.s;nav(stF)">
       ${k===0 && o.t>0 ? `<span class="rk top">👑 Top ${topLbl}</span>` : `<span class="rk">#${k+1}</span>`}
-      ${staffF===o.s?'<span class="tc-tag">● Showing</span>':''}
+      ${missBadge(o.s)}
       <div class="tc-top">
         <div class="ring">${ring(pct)}<div class="tav">${esc(initials(o.s))}</div></div>
         <div style="min-width:0"><div class="tc-n">${esc(o.s)} <span>S${o.i+1}</span></div>
@@ -1045,10 +1075,8 @@ function renderTeam(){
           <div class="tc-p"><b>${pct}%</b> of team total</div></div>
       </div>
       <div class="tc-bot">
-        <div><small>Entries</small><b>${o.L.length}</b></div>
-        <div><small>⏳ Pending</small><b style="color:var(--amber-d)">${Pn}</b></div>
-        <div><small>✅ Approved</small><b style="color:var(--green)">${An}</b></div>
-        ${bars(o.L)}
+        <div class="tc-st"><small>Entries</small><b>${o.L.length}</b><small>⏳ Pending</small><b style="color:var(--amber-d)">${Pn}</b><small>✅ Approved</small><b style="color:var(--green)">${An}</b></div>
+        ${miniCal(o.s, o.i)}
       </div>
     </div>`;
   }).join('');
@@ -1062,7 +1090,78 @@ function renderTeam(){
       <div class="tt-s" onclick="setRange('today')"><small>Today</small><b>${inr(sum(T))}</b></div>
       <div class="seg"><button class="${!staffF?'on':''}" onclick="staffF='';nav(stF)">All</button>${STAFF.map(s=>`<button class="${staffF===s?'on':''}" data-s="${esc(s)}" onclick="staffF=this.dataset.s;nav(stF)">${esc(s)}</button>`).join('')}</div>
     </div>
-    <div class="tm-grid">${cards}</div>`;
+    <div class="tm-grid">${cards}</div>
+    <div class="legend"><span><i style="background:#dcfce7;border:1px solid #bbf7d0"></i>Entry made</span><span><i style="background:#dc2626"></i>No entry</span>
+      <span><i style="background:#fff;border:1px solid #e2e8f0"></i>Sunday / future</span><span>· Click a date to see that day</span></div>`;
+  ensureMonths();
+}
+
+/* ---------- per-staff month calendar ---------- */
+const monthCache = {};                       // 'YYYY-MM' -> entries[] | 'loading'
+const calMon = {};                           // staff -> Date (1st of month)
+const ymKey = d => d.getFullYear()+'-'+pad(d.getMonth()+1);
+function monOf(s){ return calMon[s] || (calMon[s] = new Date(new Date().getFullYear(), new Date().getMonth(), 1)); }
+function ensureMonths(){
+  const need = [...new Set(STAFF.map(s => ymKey(monOf(s))))].filter(k => !monthCache[k]);
+  need.forEach(async k => {
+    monthCache[k] = 'loading';
+    const [y,m] = k.split('-').map(Number);
+    try { monthCache[k] = await api('apiList', iso(new Date(y,m-1,1)), iso(new Date(y,m,0))); }
+    catch(e){ delete monthCache[k]; return; }
+    if (ROLE==='owner' && page==='list') renderTeam();
+  });
+}
+function dayInfo(s, mon){
+  const data = monthCache[ymKey(mon)];
+  if (!Array.isArray(data)) return null;
+  const t = today0(), days = new Date(mon.getFullYear(), mon.getMonth()+1, 0).getDate(), out = [];
+  for (let d=1; d<=days; d++){
+    const dt = new Date(mon.getFullYear(), mon.getMonth(), d), L = data.filter(e=>e.staff===s && e.date===iso(dt));
+    const st = dt > t ? 'fut' : dt.getDay()===0 ? 'sun' : L.length ? 'ok' : same(dt,t) ? 'td' : 'miss';
+    out.push({ dt, L, st: L.length ? 'ok' : st });
+  }
+  return out;
+}
+function missBadge(s){
+  const info = dayInfo(s, monOf(s)); if (!info) return '';
+  const n = info.filter(x=>x.st==='miss').length;
+  return n ? `<span class="warn">⚠ ${n} day${n>1?'s':''} missed</span>` : `<span class="warn ok">✓ No days missed</span>`;
+}
+function miniCal(s, i){
+  const mon = monOf(s), info = dayInfo(s, mon);
+  const head = `<div class="mcal-h"><button onclick="event.stopPropagation();calShift(${i},-1)">‹</button>${GU_M[mon.getMonth()].slice(0,3)} ${mon.getFullYear()}<button onclick="event.stopPropagation();calShift(${i},1)">›</button></div>`;
+  if (!info) return `<div class="mcal" onclick="event.stopPropagation()">${head}<div class="ld"><span class="spin"></span></div></div>`;
+  const off = (mon.getDay()+6)%7;
+  let g = 'MTWTFSS'.split('').map(w=>`<div class="w">${w}</div>`).join('') + '<div></div>'.repeat(off);
+  info.forEach(x => {
+    const d = x.dt.getDate(), click = x.st==='ok' || x.st==='miss' || x.st==='td';
+    g += click ? `<button class="c ${x.st}" onclick="event.stopPropagation();dayPop(this,${i},${x.dt.getTime()})">${d}</button>` : `<div class="c ${x.st}">${d}</div>`;
+  });
+  return `<div class="mcal" onclick="event.stopPropagation()">${head}<div class="mg">${g}</div></div>`;
+}
+function calShift(i, n){ const s = STAFF[i], m = monOf(s); calMon[s] = new Date(m.getFullYear(), m.getMonth()+n, 1); closePop(); renderTeam(); }
+function closePop(){ const p = $('dpop'); p && p.remove(); }
+function dayPop(btn, i, ms){
+  closePop();
+  const s = STAFF[i], dt = new Date(ms), info = (dayInfo(s, monOf(s))||[]).find(x=>same(x.dt,dt)); if (!info) return;
+  const ok = info.L.length > 0, lbl = `${dt.getDate()} ${GU_M[dt.getMonth()].slice(0,3)} · ${GU_D[dt.getDay()]}`;
+  const p = document.createElement('div'); p.id = 'dpop'; p.className = 'dpop' + (ok?' ok':'');
+  p.innerHTML = ok
+    ? `<h4>✓ ${lbl}</h4><p>${esc(s)} made <b>${info.L.length}</b> ${info.L.length>1?'entries':'entry'} · total <b>${inr(sum(info.L))}</b></p>
+       <button class="go" onclick="viewDay(${i},${ms})">📋 View entries</button><button class="go2" onclick="addForDay(${i},${ms})">＋ Add another entry</button>`
+    : `<h4>⚠ ${lbl}</h4><p>${esc(s)} made <u>no entry</u> on this day</p><button class="go" onclick="addForDay(${i},${ms})">＋ Add entry for ${dt.getDate()} ${GU_M[dt.getMonth()].slice(0,3)}</button>`;
+  document.body.appendChild(p);
+  const r = btn.getBoundingClientRect(), w = 290;
+  let left = r.left + window.scrollX + r.width/2 - w/2; left = Math.max(8, Math.min(left, document.documentElement.clientWidth - w - 8));
+  p.style.left = left + 'px'; p.style.top = (r.bottom + window.scrollY + 12) + 'px';
+  p.style.setProperty('--ax', (r.left + window.scrollX + r.width/2 - left - 8) + 'px');
+}
+document.addEventListener('click', e => { const p = $('dpop'); if (p && !p.contains(e.target)) closePop(); });
+function viewDay(i, ms){ closePop(); const d = new Date(ms); staffF = STAFF[i]; rFrom = d; rTo = d; rangeKey = ''; page='list'; nav('all'); loadList(); }
+function addForDay(i, ms){
+  closePop(); staffIdx = i; entryDate = new Date(ms);
+  renderStaff(); renderEntryDate(); nav('new');
+  toast(`＋ New entry for ${STAFF[i]} · ${dmy(entryDate)}`);
 }
 
 /* ---------- OWNER sidebar + list + panel ---------- */
