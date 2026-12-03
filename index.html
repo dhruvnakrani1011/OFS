@@ -273,10 +273,24 @@ kbd{display:inline-block;border:1px solid #cbd5e1;border-bottom-width:2px;border
 
 /* party report */
 .rep{background:#fff;border-radius:16px;box-shadow:var(--sh);overflow:hidden}
-.prow{display:grid;grid-template-columns:1.8fr .6fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line2);cursor:pointer}
+.prow{display:grid;grid-template-columns:1.8fr .6fr .6fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line2);cursor:pointer}
 .prow:hover{background:#fafbff}
 .prow.h{cursor:default;color:#64748b;font-size:11px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;background:#fafbfd}
 .prow .r{text-align:right}
+.prow .car{display:inline-block;width:16px;color:#94a3b8;transition:.15s}
+.prow.open .car{transform:rotate(90deg);color:var(--ind)}
+.prow.open{background:#f5f7ff}
+.rsub{background:#fafbff;border-bottom:1px solid var(--line);padding:6px 18px 12px 52px}
+.rsr{display:grid;grid-template-columns:1.6fr 2fr .6fr 1fr;gap:12px;align-items:center;padding:7px 0;font-size:13px;border-bottom:1px dashed var(--line2);cursor:pointer}
+.rsr:last-child{border-bottom:0}
+.rsr:hover b{color:var(--ind)}
+.rsr .bar{height:7px;background:#eef1f6;border-radius:9px;overflow:hidden}
+.rsr .bar i{display:block;height:100%;border-radius:9px}
+.rsr .r{text-align:right}
+.rtot{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#eef2ff,#faf5ff)}
+.rtot small{display:block;font-size:12px;color:#64748b}
+.rtot b{font-size:20px}
+.rtot .big b{font-size:28px;color:#312e81}
 
 /* ---------- combobox ---------- */
 .cwrap{display:flex;gap:8px}
@@ -464,6 +478,7 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
   .tt{gap:14px 22px}.tt-v{font-size:36px}.tt .seg{margin-left:0}
   .hdr .t{width:100%}
   .prow{grid-template-columns:1fr auto}.prow .hm{display:none}
+  .rsub{padding-left:18px}.rsr{grid-template-columns:1fr auto}.rsr .hm{display:none}
 }
 </style>
 </head>
@@ -857,7 +872,7 @@ function nav(p){
   $('panel').style.display = page==='list' ? '' : 'none';
   $('tabNew').className = 'btn' + (page==='new'?' pri':''); $('tabList').className = 'btn' + (page==='list'?' pri':'');
   document.querySelectorAll('.side .nav[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === (page==='list'?stF:page)));
-  $('oTitle').textContent = page==='new' ? 'New entry' : page==='parties' ? 'Parties' : page==='report' ? 'Reports · by party'
+  $('oTitle').textContent = page==='new' ? 'New entry' : page==='parties' ? 'Parties' : page==='report' ? 'Reports'
     : ({all:'All payments',pending:'Pending',ready:'Ready to approve',approved:'Approved',rejected:'Rejected'})[stF];
   if (page==='new') { $('panel').classList.remove('open'); setTimeout(()=>$('fParty').focus(), 30); }
   if (page==='list' || page==='report') { if (!entries._loaded) loadList(); else renderAll(); }
@@ -1490,22 +1505,78 @@ async function toggleMatch(id, cb){
 }
 
 /* ---------- report ---------- */
-function renderReport(){
-  const val = $('srch') ? $('srch').value : '';
-  $('rbar').innerHTML = rangeHtml(ROLE==='owner') + `<div class="search"><span>🔍</span><input id="srch" placeholder="Search party…" value="${esc(val)}" oninput="renderAll()"></div>`;
+let repMode = 'party', repOpen = new Set();
+function repGroup(list, key, subKey){
   const m = {};
-  base().forEach(e => {
-    const k = e.party.trim().toLowerCase();
-    const p = m[k] = m[k] || { name:e.party, n:0, total:0, pend:0, ready:0, last:'' };
-    p.n++; p.total += e.amount; const s = stOf(e);
-    if (s==='pending') p.pend += e.amount; if (s==='ready') p.ready += e.amount; if (e.date>p.last) p.last=e.date;
+  list.forEach(e => {
+    const k = lc(e[key]);
+    const g = m[k] = m[k] || { name:e[key], L:[], sub:{} };
+    g.L.push(e);
+    const sk = lc(e[subKey]); (g.sub[sk] = g.sub[sk] || { name:e[subKey], L:[] }).L.push(e);
   });
-  const list = Object.values(m).sort((a,b)=>b.total-a.total);
-  $('repBody').innerHTML = `<div class="prow h"><div>Party</div><div class="r hm">Payments</div><div class="r">Total</div><div class="r hm">Not approved</div><div class="r hm">Last payment</div></div>`
-    + (list.length ? list.map(p => `<div class="prow" data-p="${esc(p.name)}" onclick="nav('all');setTimeout(()=>searchFor(this.dataset.p),0)">
-      <div><b>🏢 ${esc(p.name)}</b><div class="mini">${p.n} payments</div></div><div class="r hm">${p.n}</div><div class="r amt">${inr(p.total)}</div>
-      <div class="r hm" style="font-weight:700;color:${p.pend+p.ready?'var(--amber-d)':'var(--muted)'}">${p.pend+p.ready?inr(p.pend+p.ready):'—'}</div>
-      <div class="r hm mini">${dmy(fromIso(p.last))}</div></div>`).join('') : '<div class="empty">📭 No entries</div>');
+  return Object.values(m).map(g => {
+    g.total = sum(g.L); g.open = sum(g.L.filter(e=>{ const s=stOf(e); return s==='pending'||s==='ready'; }));
+    g.last = g.L.reduce((a,e)=>e.date>a?e.date:a,'');
+    g.subs = Object.values(g.sub).map(x=>(x.total=sum(x.L),x)).sort((a,b)=>b.total-a.total);
+    return g;
+  }).sort((a,b)=>b.total-a.total);
+}
+function renderReport(){
+  const val = $('srch') ? $('srch').value : '', had = document.activeElement && document.activeElement.id==='srch';
+  const isP = repMode==='party';
+  $('rbar').innerHTML = `<div class="seg"><button class="${isP?'on':''}" onclick="repMode='party';repOpen.clear();renderAll()">🏢 By Party</button><button class="${!isP?'on':''}" onclick="repMode='payer';repOpen.clear();renderAll()">💳 By Payment Party</button></div>`
+    + rangeHtml(ROLE==='owner')
+    + `<div class="search"><span>🔍</span><input id="srch" placeholder="${isP?'Search party…':'Search payment party…'}" value="${esc(val)}" oninput="renderAll()"></div>`
+    + `<button class="btn" onclick="exportReport()">⬇ Excel</button>`;
+  if (had) { const el=$('srch'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  const q = lc(val);
+  const rows = entries.filter(e => (!staffF || e.staff===staffF) && (!methodF || e.method===methodF));
+  const groups = repGroup(rows, isP?'party':'payer', isP?'payer':'party').filter(g => !q || lc(g.name).includes(q) || g.subs.some(x=>lc(x.name).includes(q)));
+  const T = groups.reduce((a,g)=>a+g.total,0), N = groups.reduce((a,g)=>a+g.L.length,0), O = groups.reduce((a,g)=>a+g.open,0);
+  const col = ['#6366f1','#a855f7','#ec4899','#f59e0b','#10b981','#06b6d4','#3b82f6','#ef4444'];
+  let h = `<div class="rtot"><div class="big"><small>${isP?'Total received · all parties':'Total paid · all payment parties'} · ${esc(rangeName())}</small><b>${inr(T)}</b></div>
+      <div><small>${isP?'Parties':'Payment parties'}</small><b>${groups.length}</b></div><div><small>Payments</small><b>${N}</b></div>
+      <div><small>⏳ Not approved</small><b style="color:var(--amber-d)">${inr(O)}</b></div></div>
+    <div class="prow h"><div>${isP?'Party':'Payment party'}</div><div class="r hm">Payments</div><div class="r hm">${isP?'Payers':'Parties'}</div><div class="r">Total</div><div class="r hm">Not approved</div><div class="r hm">Last payment</div></div>`;
+  if (!groups.length) h += '<div class="empty">📭 No entries</div>';
+  groups.forEach(g => {
+    const open = repOpen.has(lc(g.name));
+    h += `<div class="prow ${open?'open':''}" data-k="${esc(lc(g.name))}" onclick="repToggle(this.dataset.k)">
+      <div><b><span class="car">▶</span>${isP?'🏢':'💳'} ${esc(g.name)}</b><div class="mini" style="padding-left:16px">${g.L.length} payment${g.L.length>1?'s':''} · ${g.subs.length} ${isP?'payment part'+(g.subs.length>1?'ies':'y'):'part'+(g.subs.length>1?'ies':'y')}</div></div>
+      <div class="r hm">${g.L.length}</div><div class="r hm">${g.subs.length}</div><div class="r amt">${inr(g.total)}</div>
+      <div class="r hm" style="font-weight:700;color:${g.open?'var(--amber-d)':'var(--muted)'}">${g.open?inr(g.open):'—'}</div>
+      <div class="r hm mini">${dmy(fromIso(g.last))}</div></div>`;
+    if (open) {
+      h += `<div class="rsub"><div class="mini" style="font-weight:700;margin:4px 0 6px">${isP?`💳 Paid by (payment party) → into ${esc(g.name)}`:`🏢 ${esc(g.name)} paid into these parties`}</div>`
+        + g.subs.map((x,k) => `<div class="rsr" data-a="${esc(isP?g.name:x.name)}" data-b="${esc(isP?x.name:g.name)}" onclick="repDrill(this.dataset.a,this.dataset.b)">
+            <div><b>${isP?'💳':'🏢'} ${esc(x.name)}</b> <span class="mini">· ${x.L.length} payment${x.L.length>1?'s':''}</span></div>
+            <div class="bar hm"><i style="width:${g.total?Math.round(x.total/g.total*100):0}%;background:${col[k%col.length]}"></i></div>
+            <div class="r mini hm">${g.total?Math.round(x.total/g.total*100):0}%</div>
+            <div class="r amt" style="font-size:15px">${inr(x.total)}</div></div>`).join('') + `</div>`;
+    }
+  });
+  $('repBody').innerHTML = h;
+}
+function repToggle(k){ repOpen.has(k) ? repOpen.delete(k) : repOpen.add(k); renderReport(); }
+function repDrill(party, payer){ nav('all'); setTimeout(()=>searchFor(payer), 0); }
+function exportReport(){
+  const isP = repMode==='party';
+  const groups = repGroup(entries.filter(e => (!staffF || e.staff===staffF) && (!methodF || e.method===methodF)), isP?'party':'payer', isP?'payer':'party');
+  const rows = [];
+  groups.forEach(g => g.subs.forEach(x => rows.push(isP
+    ? { 'Party': g.name, 'Party Total': g.total, 'Payment Party': x.name, 'Payments': x.L.length, 'Amount': x.total }
+    : { 'Payment Party': g.name, 'Payer Total': g.total, 'Party': x.name, 'Payments': x.L.length, 'Amount': x.total })));
+  if (!rows.length) return toast('No entries');
+  const name = `Report_${isP?'by_party':'by_payment_party'}_${dmy(rFrom)}_to_${dmy(rTo)}`;
+  try {
+    if (!window.XLSX) throw 0;
+    const ws = XLSX.utils.json_to_sheet(rows); ws['!cols'] = [28,14,28,10,14].map(w=>({wch:w}));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Report'); XLSX.writeFile(wb, name + '.xlsx');
+  } catch(e){
+    const keys = Object.keys(rows[0]);
+    const csv = [keys.join(',')].concat(rows.map(r=>keys.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download = name+'.csv'; a.click();
+  }
 }
 
 /* ---------- photos + gallery ---------- */
