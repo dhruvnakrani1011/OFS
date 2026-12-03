@@ -18,7 +18,8 @@
   --side:#0f172a;--sh:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.05);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow-x:hidden}
+html,body{margin:0}
+body{overflow-x:hidden}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:14px}
 button{font-family:inherit;cursor:pointer;color:inherit}
 input{font-family:inherit}
@@ -277,6 +278,67 @@ kbd{display:inline-block;border:1px solid #cbd5e1;border-bottom-width:2px;border
 .prow.h{cursor:default;color:#64748b;font-size:11px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;background:#fafbfd}
 .prow .r{text-align:right}
 
+/* ---------- combobox ---------- */
+.cwrap{display:flex;gap:8px}
+.cwrap .in{flex:1;min-width:0}
+.addN{flex:none;border:1.5px dashed var(--ind);background:var(--ind-l);color:var(--ind-d);border-radius:12px;padding:0 14px;font-weight:800;font-size:14px;white-space:nowrap}
+.addN:hover{background:#e0e7ff}
+.in[data-combo]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.in.bad{border-color:var(--red);box-shadow:0 0 0 4px var(--red-l)}
+#combo{position:fixed;z-index:85;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.16);max-height:300px;overflow:auto;padding:5px;display:none}
+#combo .o{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:8px}
+#combo .o.hl{background:var(--ind-l);color:var(--ind-d)}
+#combo .o small{margin-left:auto;font-size:11px;color:var(--muted)}
+#combo .o.new{color:var(--ind-d);font-weight:700;border-top:1px solid var(--line);margin-top:4px}
+#combo .none{padding:10px 12px;color:var(--muted);font-size:13px}
+#combo mark{background:#fef08a;padding:0;border-radius:2px}
+
+/* ---------- PARTIES page ---------- */
+.pp{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.pp>*{min-width:0}
+.pdh{flex-wrap:wrap}
+.plist{background:#fff;border-radius:16px;box-shadow:var(--sh);overflow:hidden;position:sticky;top:12px}
+.plist .hd{padding:14px;border-bottom:1px solid var(--line)}
+.plist .sc{max-height:calc(100vh - 210px);overflow:auto}
+.pli{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line2);cursor:pointer}
+.pli:hover{background:#fafbff}
+.pli.on{background:var(--ind-l);box-shadow:inset 3px 0 0 var(--ind)}
+.pli .ini{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}
+.pli .nm{font-weight:700;font-size:14px}
+.pli .mt{font-size:12px;color:var(--muted)}
+.pli .tt2{margin-left:auto;text-align:right;font-weight:800;font-size:14px}
+.pli .tt2 small{display:block;font-weight:700;font-size:11px;color:var(--amber-d)}
+.pdet{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:22px}
+.pdh{display:flex;align-items:center;gap:14px}
+.pdh .pav{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.pdh h2{margin:0;font-size:24px}
+.pdh .btn{margin-left:auto}
+.pbig{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:18px}
+.pbig .tot{background:linear-gradient(135deg,#eef2ff,#faf5ff);border:1px solid #e0e7ff;border-radius:16px;padding:16px 18px}
+.pbig .tot small{color:var(--ind);font-weight:800;font-size:12px;letter-spacing:.05em}
+.pbig .tot .v{font-size:36px;font-weight:800;letter-spacing:-.02em;color:#312e81}
+.pbig .tot .r{display:flex;gap:22px;margin-top:6px;font-size:12px;color:#64748b;flex-wrap:wrap}
+.pbig .tot .r b{display:block;font-size:17px;color:#0f172a}
+.psec{font-size:12px;font-weight:800;letter-spacing:.06em;color:#64748b;text-transform:uppercase;margin:4px 0 10px;display:flex;justify-content:space-between}
+.pyr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.pyr:hover{border-color:#c7d2fe}
+.pyr.on{border-color:var(--ind);background:var(--ind-l)}
+.pyr .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.pyr .t .a{margin-left:auto;font-weight:800}
+.pyr .m{font-size:12px;color:#64748b;margin:3px 0 6px}
+.pyr .bar{height:6px;background:#eef1f6;border-radius:9px;overflow:hidden}
+.pyr .bar i{display:block;height:100%;border-radius:9px}
+.hist{position:relative;margin-top:6px}
+.hi{display:grid;grid-template-columns:16px 90px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line2);cursor:pointer}
+.hi:hover{background:#fafbff}
+.hi .dot{width:10px;height:10px;border-radius:50%;background:var(--dc)}
+.hi .hdt{font-weight:700;font-size:13px}
+.hi .hdt small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.hi .hx{font-size:13px;min-width:0}
+.hi .hx .l2{font-size:12px;color:var(--muted);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hi .a{font-weight:800;font-size:15px;text-align:right}
+@media(max-width:1100px){ .pp{grid-template-columns:1fr} .plist{position:static} .plist .sc{max-height:300px} .pbig{grid-template-columns:1fr} }
+
 /* ---------- NEW ENTRY ---------- */
 .card{background:#fff;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
 .card h2{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:8px}
@@ -430,6 +492,7 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
     <button class="nav" data-nav="approved" onclick="nav('approved')">✅ Approved</button>
     <button class="nav" data-nav="rejected" onclick="nav('rejected')">✖️ Rejected <span class="cnt r hide" id="nRej">0</span></button>
     <button class="nav" data-nav="new" onclick="nav('new')">＋ New entry</button>
+    <button class="nav" data-nav="parties" onclick="nav('parties')">🏢 Parties</button>
     <button class="nav" data-nav="report" onclick="nav('report')">📊 Reports</button>
     <div class="shead">STAFF</div>
     <div id="sStaff"></div>
@@ -471,8 +534,8 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
         <div class="card">
           <h2>＋ New Entry <span class="mini" id="asStaff"></span></h2>
           <label class="l">Party Name <span class="req">*</span></label>
-          <input class="in" id="fParty" list="partyList" placeholder="e.g. Shree Ganesh Textiles" autocomplete="off">
-          <datalist id="partyList"></datalist>
+          <div class="cwrap"><input class="in" id="fParty" data-combo="party" placeholder="Select party…" autocomplete="off">
+            <button type="button" class="addN" onclick="openAddName('Party',$('fParty'))">＋ New party</button></div>
           <div class="two">
             <div><label class="l">Order ID <span class="req">*</span></label>
               <input class="in" id="fOrder" placeholder="ORD-1045" autocomplete="off" style="text-transform:uppercase"></div>
@@ -502,6 +565,15 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
         <span><i style="background:var(--green)"></i>Green = Approved</span>
         <span><i style="background:var(--red)"></i>Red = Rejected</span>
         <span style="margin-left:auto">Click proof to open full screenshot</span>
+      </div>
+    </section>
+
+    <!-- PARTIES -->
+    <section id="pageParties" class="hide">
+      <div class="pp">
+        <div class="plist"><div class="hd"><div class="search" style="min-width:0"><span>🔍</span><input id="ppSearch" placeholder="Search party…" autocomplete="off" oninput="renderPartyList()"></div>
+          <div class="mini" id="ppCount" style="margin-top:8px"></div></div><div class="sc" id="ppList"></div></div>
+        <div class="pdet" id="ppDet"></div>
       </div>
     </section>
 
@@ -555,9 +627,9 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
   <div class="box" style="width:540px">
     <h2 style="margin:0 0 4px">✏️ Edit Payment</h2>
     <div class="mini" id="eInfo"></div>
-    <label class="l">Party Name *</label><input class="in" id="eParty" list="partyList" autocomplete="off">
+    <label class="l">Party Name *</label><div class="cwrap"><input class="in" id="eParty" data-combo="party" autocomplete="off"><button type="button" class="addN" onclick="openAddName('Party',$('eParty'))">＋ New</button></div>
     <label class="l">Payment Party Name * <button type="button" class="same" onclick="$('ePayer').value=$('eParty').value">= Same as party</button></label>
-    <input class="in" id="ePayer" list="partyList" autocomplete="off">
+    <div class="cwrap"><input class="in" id="ePayer" data-combo="payer" autocomplete="off"><button type="button" class="addN" onclick="openAddName('Payer',$('ePayer'))">＋ New</button></div>
     <div class="two">
       <div><label class="l">Order ID *</label><input class="in" id="eOrder" style="text-transform:uppercase" autocomplete="off"></div>
       <div><label class="l">Amount *</label><div class="rupee"><span>₹</span><input class="in" id="eAmount" inputmode="numeric" autocomplete="off"></div></div>
@@ -591,6 +663,18 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
   </div>
 </div>
 
+<!-- add new name -->
+<div class="modal" id="nameModal" onclick="if(event.target===this)$('nameModal').classList.remove('show')">
+  <div class="box" style="width:400px">
+    <h2 style="margin:0 0 4px" id="nmTitle">＋ New party</h2>
+    <div class="mini" id="nmSub">It will be saved in the list and can be selected next time</div>
+    <label class="l">Name *</label><input class="in" id="nmName" autocomplete="off">
+    <div class="mini" id="nmHint" style="margin-top:8px;color:var(--amber-d)"></div>
+    <div class="mbtns"><button class="b" onclick="$('nameModal').classList.remove('show')">Cancel</button><button class="b ok" id="nmSave" onclick="saveName()">✅ Add &amp; select</button></div>
+  </div>
+</div>
+<div id="combo"></div>
+
 <!-- confirm -->
 <div class="modal" id="askModal">
   <div class="box" style="width:360px">
@@ -606,10 +690,10 @@ label.l{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#33
 /* ===================================================================
    👇 Paste your Apps Script /exec link here (only this one line)
    =================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbxTgWasr2_po9XJJiPmwCDjFGztt8VT4DzzeFpRIOK3No1CxP8I_qZs4wmXRz_qeyQG/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycby9FxnSqiAkK0jYrqlWyguKiy5bMZoZrmeLYGNx1y-LkL1c1xcnmrRaIpJoWROfzcwT/exec';
 /* =================================================================== */
 
-let STAFF = ['Staff 1','Staff 2','Staff 3'], METHODS = ['UPI','Cash','LLP'], PARTIES = [];
+let STAFF = ['Staff 1','Staff 2','Staff 3'], METHODS = ['UPI','Cash','LLP'], PARTIES = [], PAYERS = [];
 let PW = '', ROLE = '', STAFF_PASS = '';
 let staffIdx = 0, entryDate = new Date(), lines = [], activeLine = 0;
 let entries = [], rangeKey = 'week', rFrom, rTo;
@@ -732,7 +816,7 @@ function pickRange(){ openCal({ mode:'range', a:rFrom, b:rTo, onDone:applyRange 
 
 /* ---------- login ---------- */
 function applyConfig(c){
-  STAFF = c.staff; METHODS = c.methods; PARTIES = c.parties || []; ROLE = c.role;
+  STAFF = c.staff; METHODS = c.methods; PARTIES = c.parties || []; PAYERS = c.payers || []; ROLE = c.role;
   if (c.staffPassword != null) STAFF_PASS = c.staffPassword;
   staffIdx = Math.min(Math.max(0, staffIdx), STAFF.length-1);
   lines.forEach(l => { if (METHODS.indexOf(l.method)<0) l.method = METHODS[0]; });
@@ -755,24 +839,29 @@ async function doLogin(){
 $('lPass').addEventListener('keydown', e => { if (e.key==='Enter') doLogin(); });
 function logout(msg){
   PW = ''; ROLE = ''; store.del('pe_pw'); selected.clear(); curId = null; closePanel();
+  entries = []; allData = null; staffF = ''; methodF = ''; Object.keys(monthCache).forEach(k => delete monthCache[k]);
   $('login').classList.remove('hide'); $('lErr').textContent = typeof msg === 'string' ? msg : '';
   setTimeout(()=>$('lPass').focus(), 50);
 }
 
 /* ---------- navigation ---------- */
 function nav(p){
+  if (p==='parties' && ROLE!=='owner') p = 'all';   // Parties section is owner-only
   closePanel();
   if (['all','pending','ready','approved','rejected'].includes(p)) { stF = p; page = 'list'; }
   else page = p;
   $('pageNew').classList.toggle('hide', page!=='new');
   $('pageList').classList.toggle('hide', page!=='list');
   $('pageReport').classList.toggle('hide', page!=='report');
+  $('pageParties').classList.toggle('hide', page!=='parties');
+  $('panel').style.display = page==='list' ? '' : 'none';
   $('tabNew').className = 'btn' + (page==='new'?' pri':''); $('tabList').className = 'btn' + (page==='list'?' pri':'');
   document.querySelectorAll('.side .nav[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === (page==='list'?stF:page)));
-  $('oTitle').textContent = page==='new' ? 'New entry' : page==='report' ? 'Reports · by party'
+  $('oTitle').textContent = page==='new' ? 'New entry' : page==='parties' ? 'Parties' : page==='report' ? 'Reports · by party'
     : ({all:'All payments',pending:'Pending',ready:'Ready to approve',approved:'Approved',rejected:'Rejected'})[stF];
   if (page==='new') { $('panel').classList.remove('open'); setTimeout(()=>$('fParty').focus(), 30); }
   if (page==='list' || page==='report') { if (!entries._loaded) loadList(); else renderAll(); }
+  if (page==='parties') loadParties();
 }
 
 /* ---------- entry form ---------- */
@@ -783,8 +872,102 @@ function renderStaff(){
 function pickStaff(i){ staffIdx=i; store.set('pe_staff', String(i)); renderStaff(); if (ROLE!=='owner') $('whoTag').textContent = STAFF[i]; }
 function renderEntryDate(){ $('fDateBtn').innerHTML = `<span class="ic">📅</span><span><b>${dmy(entryDate)}</b><small>${dayLabel(entryDate)}</small></span><span class="chev">▾</span>`; }
 function pickEntryDate(){ openCal({ mode:'single', a:entryDate, onDone:d=>{ entryDate=d; renderEntryDate(); } }); }
-function renderParties(){ $('partyList').innerHTML = PARTIES.map(p=>`<option value="${esc(p)}">`).join(''); }
-function addParties(...ps){ ps.forEach(p=>{ if (p && !PARTIES.some(x=>x.toLowerCase()===p.toLowerCase())) PARTIES.unshift(p); }); renderParties(); }
+function renderParties(){}
+function addParties(){}
+
+/* ---------- combobox: pick names only from the list ---------- */
+const lc = x => String(x||'').trim().toLowerCase();
+function comboList(kind){
+  if (kind==='party') return PARTIES.map(n=>({n}));
+  const seen = new Set(PAYERS.map(lc));
+  return PAYERS.map(n=>({n})).concat(PARTIES.filter(n=>!seen.has(lc(n))).map(n=>({n, tag:'party'})));
+}
+const inList = (kind, v) => comboList(kind).find(o => lc(o.n)===lc(v));
+let cmb = { el:null, items:[], hl:0 };
+function openCombo(inp){
+  cmb.el = inp; const v = lc(inp.value), kind = inp.dataset.combo;
+  const all = comboList(kind);
+  let items = v ? all.filter(o=>lc(o.n).includes(v)).sort((a,b)=>lc(a.n).indexOf(v)-lc(b.n).indexOf(v)) : all;
+  items = items.slice(0, 80); cmb.items = items; cmb.hl = 0;
+  const exact = items.some(o=>lc(o.n)===v);
+  const hi = n => v ? esc(n).replace(new RegExp('('+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<mark>$1</mark>') : esc(n);
+  let h = items.length ? items.map((o,k)=>`<div class="o ${k===0?'hl':''}" data-k="${k}"><span>${hi(o.n)}</span>${o.tag?'<small>party</small>':''}</div>`).join('')
+                       : `<div class="none">No match in the list</div>`;
+  if (inp.value.trim() && !exact) h += `<div class="o new" data-new="1">＋ Add "${esc(inp.value.trim())}" as new ${kind==='party'?'party':'payment party'}</div>`;
+  const c = $('combo'); c.innerHTML = h;
+  const r = inp.getBoundingClientRect();
+  c.style.left = r.left+'px'; c.style.width = r.width+'px';
+  const below = innerHeight - r.bottom;
+  if (below < 220 && r.top > below) { c.style.top=''; c.style.bottom = (innerHeight - r.top + 4)+'px'; } else { c.style.bottom=''; c.style.top = (r.bottom+4)+'px'; }
+  c.style.display = 'block';
+}
+function closeCombo(){ $('combo').style.display='none'; cmb.el = null; }
+function pickName(inp, name){
+  inp.value = name; inp.classList.remove('bad');
+  if (inp.dataset.line != null) lines[+inp.dataset.line].payer = name;
+  closeCombo();
+}
+document.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.combo) { e.target.select && e.target.select(); openCombo(e.target); } });
+document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.combo) { e.target.classList.remove('bad'); openCombo(e.target); } });
+document.addEventListener('focusout', e => {
+  const inp = e.target; if (!inp.dataset || !inp.dataset.combo) return;
+  setTimeout(() => {
+    if (document.activeElement === inp || !ROLE || !inp.offsetParent) return;
+    if (cmb.el === inp) closeCombo();
+    const v = inp.value.trim(); if (!v) return;
+    const hit = inList(inp.dataset.combo, v);
+    if (hit) pickName(inp, hit.n);
+    else { inp.classList.add('bad'); toast('⚠ Select a name from the list, or click ＋ New', 3500); }
+  }, 150);
+});
+$('combo').addEventListener('mousedown', e => {
+  e.preventDefault();
+  const o = e.target.closest('.o'); if (!o || !cmb.el) return;
+  const inp = cmb.el;
+  if (o.dataset.new) { closeCombo(); openAddName(inp.dataset.combo==='party'?'Party':'Payer', inp, inp.value.trim()); }
+  else pickName(inp, cmb.items[+o.dataset.k].n);
+});
+document.addEventListener('keydown', e => {
+  if (!cmb.el || e.target !== cmb.el || $('combo').style.display==='none') return;
+  const os = [...$('combo').querySelectorAll('.o')];
+  if (e.key==='ArrowDown' || e.key==='ArrowUp') {
+    e.preventDefault(); cmb.hl = (cmb.hl + (e.key==='ArrowDown'?1:-1) + os.length) % os.length;
+    os.forEach((o,k)=>o.classList.toggle('hl', k===cmb.hl)); os[cmb.hl] && os[cmb.hl].scrollIntoView({block:'nearest'});
+  } else if (e.key==='Enter') {
+    e.preventDefault(); const o = os[cmb.hl]; if (!o) return;
+    const inp = cmb.el;
+    if (o.dataset.new) { closeCombo(); openAddName(inp.dataset.combo==='party'?'Party':'Payer', inp, inp.value.trim()); }
+    else pickName(inp, cmb.items[+o.dataset.k].n);
+  } else if (e.key==='Escape') closeCombo();
+}, true);
+window.addEventListener('scroll', e => { if (cmb.el && !$('combo').contains(e.target)) closeCombo(); }, true);
+
+/* add a new name */
+let nmTarget = null, nmType = 'Party';
+function openAddName(type, inp, val){
+  nmType = type; nmTarget = inp;
+  $('nmTitle').textContent = type==='Party' ? '＋ New party' : '＋ New payment party';
+  $('nmName').value = val || (inp && !inList(inp.dataset.combo, inp.value) ? inp.value.trim() : '');
+  $('nmHint').textContent = ''; $('nameModal').classList.add('show'); setTimeout(()=>$('nmName').focus(), 30);
+}
+$('nmName').addEventListener('input', () => {
+  const v = lc($('nmName').value), list = nmType==='Party' ? PARTIES : PAYERS.concat(PARTIES);
+  const sim = v.length>=3 ? list.filter(n=>lc(n).includes(v) || v.includes(lc(n))).slice(0,3) : [];
+  $('nmHint').textContent = sim.length ? '⚠ Similar names already exist: ' + sim.join(', ') : '';
+});
+$('nmName').addEventListener('keydown', e => { if (e.key==='Enter') saveName(); });
+async function saveName(){
+  const v = $('nmName').value.trim().replace(/\s+/g,' '); if (v.length < 2) return toast('Enter a name');
+  const ex = (nmType==='Party' ? PARTIES : PAYERS).find(n=>lc(n)===lc(v));
+  const b = $('nmSave'); b.disabled = true;
+  try {
+    let name = ex;
+    if (!ex) { const r = await api('apiAddName', nmType, v, ROLE==='owner'?'Owner':STAFF[staffIdx]); PARTIES = r.parties; PAYERS = r.payers; name = r.name; toast('✅ Added — ' + name); }
+    $('nameModal').classList.remove('show');
+    if (nmTarget) pickName(nmTarget, name);
+  } catch(e){ toast('❌ ' + e.message, 4000); }
+  b.disabled = false;
+}
 
 const newLine = () => ({ payer:'', amount:'', method: METHODS[0], photos:[] });
 function addLine(){ lines.push(newLine()); activeLine = lines.length-1; renderLines(); setTimeout(()=>{ const el=document.querySelector(`#pay${activeLine} input`); el && el.focus(); }, 30); }
@@ -801,7 +984,8 @@ function renderLines(){
     <div class="pay-t"><span class="n">Payment ${i+1}</span><span class="tag" style="${i===activeLine?'':'display:none'}">● Ctrl+V pastes here</span>
       ${lines.length>1?`<button type="button" class="x2" onclick="event.stopPropagation();removeLine(${i})">✕ Remove</button>`:''}</div>
     <label class="l">Payment Party Name <span class="req">*</span> <button type="button" class="same" onclick="sameAsParty(${i})">= Same as party</button></label>
-    <input class="in" list="partyList" placeholder="Name / account the payment came from" autocomplete="off" value="${esc(l.payer)}" oninput="lines[${i}].payer=this.value" onfocus="setActive(${i})">
+    <div class="cwrap"><input class="in" data-combo="payer" data-line="${i}" placeholder="Select payment party…" autocomplete="off" value="${esc(l.payer)}" oninput="lines[${i}].payer=this.value" onfocus="setActive(${i})">
+      <button type="button" class="addN" onclick="event.stopPropagation();openAddName('Payer',this.previousElementSibling)">＋ New</button></div>
     <div class="two">
       <div><label class="l">Amount <span class="req">*</span></label>
         <div class="rupee"><span>₹</span><input class="in" inputmode="numeric" placeholder="25,000" autocomplete="off" value="${esc(l.amount)}" oninput="fmtAmt(this);lines[${i}].amount=this.value;lineTotal()" onfocus="setActive(${i})"></div></div>
@@ -815,7 +999,7 @@ function renderLines(){
   </div>`).join('');
   lineTotal();
 }
-function sameAsParty(i){ lines[i].payer = $('fParty').value.trim(); renderLines(); }
+function sameAsParty(i){ const p = inList('party', $('fParty').value); if (!p) return toast('Select the party first'); lines[i].payer = p.n; renderLines(); }
 
 /* images */
 let fileTarget = null;
@@ -861,11 +1045,13 @@ async function save(force){
   const d = { staff: STAFF[staffIdx], party: $('fParty').value.trim(), orderId: $('fOrder').value.trim().toUpperCase(),
     date: iso(entryDate), note: $('fNote').value.trim(), force: !!force,
     lines: lines.map(l => ({ payer: l.payer.trim(), amount: num(l.amount), method: l.method, photos: l.photos.map(p=>({mime:p.mime,data:p.data})) })) };
-  if (!d.party)   { $('fParty').focus(); return toast('Enter the party name'); }
+  if (!d.party)   { $('fParty').focus(); return toast('Select the party'); }
+  if (!inList('party', d.party)) { $('fParty').classList.add('bad'); return toast('⚠ Select the party from the list, or click ＋ New party'); }
   if (!d.orderId) { $('fOrder').focus(); return toast('Enter the Order ID'); }
   for (let i=0;i<d.lines.length;i++){
     const l = d.lines[i]; setActive(i);
-    if (!l.payer)         return toast(`Payment ${i+1}: enter the payment party name`);
+    if (!l.payer)         return toast(`Payment ${i+1}: select the payment party`);
+    if (!inList('payer', l.payer)) return toast(`Payment ${i+1}: select the payment party from the list, or click ＋ New`);
     if (!(l.amount>0))    return toast(`Payment ${i+1}: enter the amount`);
     if (!l.photos.length) return toast(`Payment ${i+1}: paste a screenshot`);
   }
@@ -876,7 +1062,7 @@ async function save(force){
     addParties(d.party, ...d.lines.map(l=>l.payer));
     const total = d.lines.reduce((s,l)=>s+l.amount,0);
     $('fParty').value=''; $('fOrder').value=''; $('fNote').value='';
-    lines = [newLine()]; activeLine = 0; renderLines(); entries._loaded = false; Object.keys(monthCache).forEach(k => delete monthCache[k]);
+    lines = [newLine()]; activeLine = 0; renderLines(); entries._loaded = false; allData = null; Object.keys(monthCache).forEach(k => delete monthCache[k]);
     toast(`✅ Saved — ${d.party} · ${inr(total)}` + (d.lines.length>1?` (${d.lines.length} payments)`:''), 3200);
     $('fParty').focus();
   } catch(e){ toast('❌ ' + e.message, 5000); }
@@ -886,7 +1072,8 @@ async function save(force){
 /* ---------- data ---------- */
 async function loadList(){
   if (page==='list') $('listBody').innerHTML = '<div class="empty"><span class="spin"></span>Loading…</div>';
-  Object.keys(monthCache).forEach(k => delete monthCache[k]);
+  Object.keys(monthCache).forEach(k => delete monthCache[k]); allData = null;
+  if (page==='parties') return loadParties();
   try { entries = await api('apiList', iso(rFrom), iso(rTo)); entries._loaded = true; selected.clear(); renderAll(); }
   catch(e){ $('listBody').innerHTML = `<div class="empty">❌ ${esc(e.message)}<br><br><button class="b" onclick="loadList()">🔄 Try again</button></div>`; }
 }
@@ -1264,6 +1451,7 @@ function renderPanel(){
     ${st==='approved'||st==='rejected'
       ? `<button class="bigA undo" onclick="setOne('Pending')">↩ Undo ${st==='approved'?'approval':'reject'}</button>`
       : `<button class="bigA" onclick="setOne('Approved')">✓ Approve payment</button>`}
+    <button class="btn" style="width:100%;justify-content:center;margin-top:8px" data-p="${esc(e.party)}" onclick="openParty(this.dataset.p)">🏢 ${esc(e.party)} · party history</button>
     <div class="pbtns"><button class="btn" onclick="openEdit('${esc(e.id)}')">✏️ Edit</button>
       ${st==='rejected'?`<button class="btn rej" onclick="delEntry('${esc(e.id)}')">🗑 Delete</button>`:`<button class="btn rej" onclick="setOne('Rejected')">✕ Reject</button>`}</div>
     ${st!=='rejected'?`<div style="text-align:center;margin-top:10px"><button class="btn sm rej" style="border:0" onclick="delEntry('${esc(e.id)}')">🗑 Delete entry</button></div>`:''}
@@ -1353,7 +1541,7 @@ function renderEditShots(){
     `<button type="button" class="addShot" onclick="pickEditFiles()"><big>＋</big>Paste (Ctrl+V)<br>or upload</button>`;
 }
 function openEdit(id){
-  const e = entries.find(x=>x.id===id); if (!e) return;
+  const e = entries.find(x=>x.id===id) || (allData||[]).find(x=>x.id===id); if (!e) return;
   edit = { id, method: e.method, date: fromIso(e.date), keep: e.fileIds.slice(), newPhotos: [] };
   $('eParty').value = e.party; $('ePayer').value = e.payer; $('eOrder').value = e.orderId;
   $('eAmount').value = Number(e.amount).toLocaleString('en-IN'); $('eNote').value = e.note;
@@ -1368,6 +1556,7 @@ async function saveEdit(force){
     amount: num($('eAmount').value), date: iso(edit.date), method: edit.method, note:$('eNote').value.trim(),
     keepFileIds: edit.keep, newPhotos: edit.newPhotos.map(p=>({mime:p.mime,data:p.data})), by: ROLE==='owner'?'Owner':STAFF[staffIdx], force: !!force };
   if (!d.party || !d.payer || !d.orderId || !(d.amount>0)) return toast('Fill in all * fields');
+  if (!inList('party', d.party) || !inList('payer', d.payer)) return toast('⚠ Select party names from the list, or click ＋ New');
   if (!d.keepFileIds.length && !d.newPhotos.length) return toast('At least one screenshot is required');
   const b = $('eSave'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Saving…';
   try {
@@ -1426,6 +1615,77 @@ function exportExcel(){
     const csv = [keys.join(',')].concat(rows.map(r=>keys.map(k=>'"'+String(r[k]==null?'':r[k]).replace(/"/g,'""')+'"').join(','))).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download = name+'.csv'; a.click();
   }
+}
+
+/* ---------- PARTIES page ---------- */
+let allData = null, ppSel = '', ppPayer = '', ppMore = 30;
+const PCOL = ['#6366f1','#a855f7','#ec4899','#f59e0b','#10b981','#06b6d4','#3b82f6','#ef4444'];
+const hcol = n => PCOL[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0) % PCOL.length];
+async function loadParties(){
+  if (!allData) {
+    $('ppList').innerHTML = '<div class="empty"><span class="spin"></span>Loading…</div>'; $('ppDet').innerHTML = '';
+    try { allData = await api('apiList', '', ''); } catch(e){ $('ppList').innerHTML = `<div class="empty">❌ ${esc(e.message)}</div>`; return; }
+  }
+  renderPartyList(); renderPartyDet();
+}
+function partyStats(){
+  const m = {};
+  PARTIES.forEach(n => m[lc(n)] = { name:n, L:[] });
+  allData.forEach(e => { const k = lc(e.party); (m[k] = m[k] || { name:e.party, L:[] }).L.push(e); });
+  return Object.values(m).map(p => (p.total = sum(p.L), p.pend = sum(p.L.filter(e=>stOf(e)!=='approved' && stOf(e)!=='rejected')), p.last = p.L.reduce((a,e)=>e.date>a?e.date:a,''), p));
+}
+function renderPartyList(){
+  if (!allData) return;
+  const q = lc($('ppSearch').value), list = partyStats().filter(p => !q || lc(p.name).includes(q)).sort((a,b)=>b.total-a.total || (lc(a.name)<lc(b.name)?-1:1));
+  $('ppCount').textContent = `${list.length} parties · all time`;
+  if (!ppSel && list.length) ppSel = list[0].name;
+  $('ppList').innerHTML = list.map(p => `<div class="pli ${lc(p.name)===lc(ppSel)?'on':''}" data-p="${esc(p.name)}" onclick="ppSel=this.dataset.p;ppPayer='';ppMore=30;renderPartyList();renderPartyDet()">
+    <div class="ini" style="background:${hcol(p.name)}">${esc(initials(p.name))}</div>
+    <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="mt">${p.L.length} payments${p.last?' · last '+dmy(fromIso(p.last)):''}</div></div>
+    <div class="tt2">${inr(p.total)}${p.pend?`<small>⏳ ${inr(p.pend)}</small>`:''}</div></div>`).join('') || '<div class="empty">No parties</div>';
+}
+function renderPartyDet(){
+  if (!allData) return;
+  const p = partyStats().find(x => lc(x.name)===lc(ppSel));
+  if (!p) { $('ppDet').innerHTML = '<div class="empty">🏢 Select a party</div>'; return; }
+  const L = p.L.slice().sort((a,b)=> a.date===b.date ? (a.created<b.created?1:-1) : (a.date<b.date?1:-1));
+  const A = L.filter(e=>stOf(e)==='approved'), P = L.filter(e=>stOf(e)==='pending'||stOf(e)==='ready'), Rj = L.filter(e=>stOf(e)==='rejected');
+  const first = L.length ? L[L.length-1].date : '';
+  const orders = new Set(L.map(e=>e.orderId)).size;
+  const byPayer = {};
+  L.forEach(e => { const k = lc(e.payer); const o = byPayer[k] = byPayer[k] || { name:e.payer, L:[], methods:new Set() }; o.L.push(e); o.methods.add(e.method); });
+  const pays = Object.values(byPayer).map(o=>(o.t=sum(o.L),o)).sort((a,b)=>b.t-a.t);
+  const H = ppPayer ? L.filter(e=>lc(e.payer)===lc(ppPayer)) : L;
+  const dc = { pending:'#f59e0b', ready:'#3b82f6', approved:'#16a34a', rejected:'#dc2626' };
+  $('ppDet').innerHTML = `
+    <div class="pdh"><div class="pav" style="background:${hcol(p.name)}">${esc(initials(p.name))}</div>
+      <div><h2>${esc(p.name)}</h2><div class="mini">Party${first?' · first payment '+dmy(fromIso(first)):' · no payments yet'}</div></div>
+      <button class="btn" data-p="${esc(p.name)}" onclick="showPartyInList(this.dataset.p)">📋 Show in All payments</button></div>
+    <div class="pbig">
+      <div class="tot"><small>TOTAL RECEIVED · ALL TIME</small><div class="v">${inr(p.total)}</div>
+        <div class="r"><div>Payments<b>${L.length}</b></div><div>⏳ Not approved<b style="color:var(--amber-d)">${inr(sum(P))}</b></div>
+          <div>✅ Approved<b style="color:var(--green)">${inr(sum(A))}</b></div>${Rj.length?`<div>✖ Rejected<b style="color:var(--red)">${inr(sum(Rj))}</b></div>`:''}<div>Orders<b>${orders}</b></div></div></div>
+      <div>
+        <div class="psec"><span>💳 By payment party name</span><span>${pays.length} name${pays.length!==1?'s':''}</span></div>
+        ${pays.map((o,k)=>`<div class="pyr ${lc(ppPayer)===lc(o.name)?'on':''}" data-n="${esc(o.name)}" onclick="ppPayer=lc(ppPayer)===lc(this.dataset.n)?'':this.dataset.n;renderPartyDet()">
+          <div class="t">${esc(o.name)}${lc(o.name)===lc(p.name)?' <span class="mini">(self)</span>':''} ${[...o.methods].map(m=>`<span class="mtag ${esc(m)}">${esc(m)}</span>`).join('')}<span class="a">${inr(o.t)}</span></div>
+          <div class="m">${o.L.length} payment${o.L.length>1?'s':''} · last ${dmy(fromIso(o.L[0].date))}</div>
+          <div class="bar"><i style="width:${p.total?Math.round(o.t/p.total*100):0}%;background:${PCOL[k%PCOL.length]}"></i></div></div>`).join('') || '<div class="mini">No payments yet</div>'}
+      </div>
+    </div>
+    <div class="psec" style="margin-top:20px"><span>🕘 History${ppPayer?' · 💳 '+esc(ppPayer)+` <a href="#" onclick="ppPayer='';renderPartyDet();return false" style="color:var(--ind)">✕ show all</a>`:''}</span><span>${H.length} payments · ${inr(sum(H))} · newest first</span></div>
+    <div class="hist">${H.slice(0, ppMore).map(e => { const st = stOf(e); return `<div class="hi" style="--dc:${dc[st]}" onclick="openEdit('${esc(e.id)}')" title="Click to open">
+      <span class="dot"></span>
+      <div class="hdt">${dmy(fromIso(e.date))}<small>${GU_D[fromIso(e.date).getDay()]}</small></div>
+      <div class="hx"><span class="mono">#${esc(e.orderId)}</span> · 💳 <b>${esc(e.payer)}</b>
+        <div class="l2"><span class="mtag ${esc(e.method)}">${esc(e.method)}</span> by ${esc(e.staff)} · <span class="badge ${st}" style="padding:1px 8px;font-size:11px">${st[0].toUpperCase()+st.slice(1)}</span>${e.note?' · 📝 '+esc(e.note):''}</div></div>
+      <div class="a">${inr(e.amount)}</div></div>`; }).join('') || '<div class="empty">No payments</div>'}</div>
+    ${H.length > ppMore ? `<button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="ppMore+=50;renderPartyDet()">Show more (${H.length-ppMore} left)</button>` : ''}`;
+}
+function openParty(name){ ppSel = name; ppPayer = ''; ppMore = 30; closePanel(); nav('parties'); }
+function showPartyInList(name){
+  const [a,b] = rangeOf('all'); rFrom=a; rTo=b; rangeKey='all'; staffF=''; methodF='';
+  nav('all'); loadList().then(()=>searchFor(name));
 }
 
 /* ---------- keyboard ---------- */
